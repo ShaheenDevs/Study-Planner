@@ -475,7 +475,7 @@ TimeOfDay _timeOfDay(int minutes) =>
     TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60);
 
 String _formatMinutes(int minutes) {
-  final hour = minutes ~/ 60;
+  final hour = (minutes ~/ 60) % 24;
   final minute = minutes % 60;
   final suffix = hour < 12 ? 'AM' : 'PM';
   final displayHour = hour % 12 == 0 ? 12 : hour % 12;

@@ -105,7 +105,7 @@ void main() {
     );
 
     expect(
-      () => repository.create(
+      repository.create(
         subjectId: subjectId,
         weekday: DateTime.saturday,
         startMinutes: 9 * 60 + 30,
@@ -117,7 +117,7 @@ void main() {
 
   test('rejects invalid time ranges', () {
     expect(
-      () => repository.create(
+      repository.create(
         subjectId: subjectId,
         weekday: DateTime.sunday,
         startMinutes: 10 * 60,

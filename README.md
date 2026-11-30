@@ -56,7 +56,7 @@ Legend: `☒` completed and tested · `[~]` implemented, testing incomplete · `
 ### Core Features
 
 - [x] Subject management: offline subject list with create, edit and archive actions; repository CRUD tests and dashboard widget test passed in CI run #15.
-- [ ] Weekly study timetable: create and manage recurring weekly schedule entries.
+- [~] Weekly study timetable: weekly day selector, recurring subject periods, editing/removal and overlap protection are being implemented.
 - [ ] Study session scheduling and tracking: plan sessions and record completed study time.
 - [ ] Assignment and task management: create, update, complete and organize work.
 - [ ] Exam scheduling and countdowns.
@@ -140,7 +140,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 | M2 | Flutter foundation source, Android scaffold, generated Stacked setup, theme, glass surface and dashboard design base | ☒ Implemented; GitHub Actions analysis and widget tests passed |
 | M3 | Drift/SQLite database, schema, migrations and repositories | ☒ Initial schema, migration strategy, subject repository and tests implemented; CI verified |
 | M4 | Subjects management | ☒ Dashboard subject list, create/edit/archive workflows and repository tests; CI run #15 passed |
-| M5 | Weekly timetable | [ ] |
+| M5 | Weekly timetable | [~] Local recurring timetable entries, day selector and management UI in progress |
 | M6 | Study session scheduling and tracking | [ ] |
 | M7 | Tasks, assignments and priorities | [ ] |
 | M8 | Exams, countdowns and calendar | [ ] |
@@ -282,3 +282,12 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - GitHub Actions run #15 (`46481471998`) on commit `253af54992d5b6657a4167ae521db1ee7b4ed289` passed dependency installation, Stacked/Drift code generation, `flutter analyze --no-fatal-infos`, and `flutter test`.
 - Test result: 6 tests passed (5 local database/repository tests and 1 dashboard widget test). Analysis reported informational SDK deprecation notices only; the CI analysis step succeeded.
 - M4 is complete. Next milestone: M5 — weekly study timetable.
+
+
+### 2026-12-01 — M5 weekly timetable (in progress)
+
+- Inspected the existing Drift timetable table: entries already store a subject, weekday (1 Monday through 7 Sunday), start/end minute offsets, optional label/location and active state.
+- Reusing the existing schema, so no database version bump or destructive migration is required for this milestone.
+- Implementing the weekly day selector, recurring study-period creation/edit/removal, sorted daily schedule display and overlap validation.
+- Added a dedicated timetable repository with in-memory tests for weekday filtering/order, updates, deletion, adjacent periods and overlap/time validation.
+- M5 remains in progress until GitHub Actions analysis and tests pass.
