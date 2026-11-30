@@ -55,7 +55,7 @@ Legend: `☒` completed and tested · `[~]` implemented, testing incomplete · `
 
 ### Core Features
 
-- [ ] Subject management: create, edit, archive/delete and organize subjects.
+- [~] Subject management: offline subject list with create, edit and archive actions implemented; CI verification and remaining UX coverage pending.
 - [ ] Weekly study timetable: create and manage recurring weekly schedule entries.
 - [ ] Study session scheduling and tracking: plan sessions and record completed study time.
 - [ ] Assignment and task management: create, update, complete and organize work.
@@ -139,7 +139,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 | M1 | Initialize project documentation and feature roadmap | [~] README and roadmap created |
 | M2 | Flutter foundation source, Android scaffold, generated Stacked setup, theme, glass surface and dashboard design base | ☒ Implemented; GitHub Actions analysis and widget tests passed |
 | M3 | Drift/SQLite database, schema, migrations and repositories | ☒ Initial schema, migration strategy, subject repository and tests implemented; CI verified |
-| M4 | Subjects management | [ ] |
+| M4 | Subjects management | [~] Dashboard subject list, create/edit/archive workflows and repository tests added; CI verification pending |
 | M5 | Weekly timetable | [ ] |
 | M6 | Study session scheduling and tracking | [ ] |
 | M7 | Tasks, assignments and priorities | [ ] |
@@ -257,3 +257,14 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Confirmed explicit Stacked registration for LocalDatabase and SubjectRepository is present and generated route files regenerate successfully.
 - M3 initial database foundation is complete. Additional feature-specific repositories and schema migrations will be introduced alongside the relevant feature milestones as the data model evolves.
 - Local Flutter/Dart execution remains unavailable in this environment; CI is the verified test environment.
+
+
+### 2026-11-30 — M4 subject management (in progress)
+
+- Added an offline subject list to the dashboard, backed by the Drift SubjectRepository stream.
+- Added create and edit dialogs with required-name validation and optional descriptions.
+- Added archive action; archived subjects are removed from the active list by the repository query.
+- Expanded in-memory repository tests for update (including description) and permanent deletion.
+- Added widget-test locator setup for the database-backed dashboard.
+- Commits: `4848be94221420ee6eaaa7b291b99be101c941e3`, `f5daf5bdae8845d0242d76346d49545a73ede5bd`.
+- CI verification is pending; M4 must not be marked complete until analysis and tests pass.
