@@ -104,7 +104,7 @@ void main() {
       endMinutes: 11 * 60,
     );
 
-    expect(
+    await expectLater(
       repository.create(
         subjectId: subjectId,
         weekday: DateTime.saturday,
@@ -115,8 +115,8 @@ void main() {
     );
   });
 
-  test('rejects invalid time ranges', () {
-    expect(
+  test('rejects invalid time ranges', () async {
+    await expectLater(
       repository.create(
         subjectId: subjectId,
         weekday: DateTime.sunday,

@@ -472,7 +472,7 @@ class _TimetableDraft {
 }
 
 TimeOfDay _timeOfDay(int minutes) =>
-    TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60);
+    TimeOfDay(hour: (minutes ~/ 60) % 24, minute: minutes % 60);
 
 String _formatMinutes(int minutes) {
   final hour = (minutes ~/ 60) % 24;
