@@ -138,7 +138,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 | M0 | Inspect permanent references and target repository | [~] Representative files inspected; deeper inspection continues as needed |
 | M1 | Initialize project documentation and feature roadmap | [~] README and roadmap created |
 | M2 | Flutter foundation source, Android scaffold, generated Stacked setup, theme, glass surface and dashboard design base | ☒ Implemented; GitHub Actions analysis and widget tests passed |
-| M3 | Drift/SQLite database, schema, migrations and repositories | [ ] |
+| M3 | Drift/SQLite database, schema, migrations and repositories | [~] Initial schema and subject repository committed; CI verification and remaining repository coverage pending |
 | M4 | Subjects management | [ ] |
 | M5 | Weekly timetable | [ ] |
 | M6 | Study session scheduling and tracking | [ ] |
@@ -176,8 +176,8 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - [x] Android platform host project is present.
 - [x] Stacked generated route and locator files are present; CI successfully regenerated them.
 - [x] GitHub Actions run #5 passed dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos`, and `flutter test` on Flutter 3.50.1 / Dart 3.14.0. Local execution remains unavailable because this environment has no Flutter/Dart SDK.
-- [ ] Core feature workflows and local database remain pending.
-- [ ] Final Drift schema and migration details await implementation.
+- [~] Drift database foundation committed: eight domain tables, schema version 1, foreign-key setup and subject repository; CI verification is pending.
+- [ ] Remaining feature-specific repositories and CRUD tests will be added with their feature milestones; migration upgrade paths are pending until schema changes are introduced.
 - [ ] Current SVG illustration is a lightweight layered vector with a floating/tilt animation; richer per-feature icon set remains pending.
 
 ## Development Progress
@@ -186,7 +186,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 |---|---|---|---|
 | Repository/documentation | [~] README roadmap created | N/A | Not applicable |
 | Flutter foundation / dashboard design base | ☒ Source, Android host and generated Stacked files committed; app bootstrap wired to Stacked router | N/A | CI run #5: dependency resolution, code generation, analysis and widget tests passed |
-| Local database | Pending | N/A | Not run |
+| Local database | [~] Drift schema v1 and subject repository committed | N/A | CI run #7 pending; in-memory repository tests added |
 | Core features | Pending | N/A | Not run |
 | Offline verification | Pending | N/A | Not run |
 | Premium / cloud sync | Future | Future / optional | Not run |
@@ -211,6 +211,17 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Local tests: not run because Flutter and Dart SDKs are not installed in the execution environment.
 - GitHub Actions run #5 on 2026-11-30: dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos` and `flutter test` all passed on Flutter 3.50.1 / Dart 3.14.0. Local tests remain unavailable because Flutter/Dart are not installed in the execution environment.
 - Foundation source commit: `127f744a0ee6b818babe52b77d58b348414255bc` (later README and bootstrap commits record the final state).
+
+### 2026-11-30 — M3 local database foundation (in progress)
+
+- Added Drift and SQLite dependencies plus app-private database file initialization.
+- Added schema version 1 with tables for subjects, timetable entries, study sessions, tasks, exams, reminders, notes and daily study activity.
+- Added foreign-key relationships, deletion behavior and basic database constraints.
+- Added the first SubjectRepository with active-subject streaming, create, update, archive and delete operations.
+- Added in-memory tests for subject creation, archive filtering and input trimming.
+- Registered LocalDatabase and SubjectRepository in the Stacked service locator configuration.
+- Commit: `edb4351d5274d2b9c4d42e63aa5df15a1a9fa8b4`.
+- GitHub Actions run #7 is currently validating dependency resolution, Drift/Stacked generation, analysis and tests. M3 is not complete until the run passes and remaining repository coverage is addressed.
 
 ### 2026-11-30 — M2 Flutter foundation verified
 
