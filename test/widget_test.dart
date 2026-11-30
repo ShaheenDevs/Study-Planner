@@ -32,5 +32,9 @@ void main() {
     expect(find.text('A little progress\nevery day adds up.'), findsOneWidget);
     expect(find.text('My subjects'), findsOneWidget);
     expect(find.text('Add subject'), findsOneWidget);
+
+    // Dispose the dashboard's repeating illustration animation before teardown.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
   });
 }
