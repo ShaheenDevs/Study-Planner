@@ -2,7 +2,7 @@
 
 An offline-first Flutter study planning and productivity app for Android. Study Planner helps students organize subjects, plan weekly timetables, schedule study sessions, manage assignments and exams, keep notes, and understand their study progress.
 
-> **Project status:** Flutter foundation source, Android platform scaffold and generated Stacked route/locator files are present. The app entry point now follows the reference repository's Stacked router and locator bootstrap. Flutter analysis and tests remain unverified because the current execution environment has no Flutter/Dart SDK. Feature statuses below reflect the actual repository state; a feature is not complete merely because its UI is present.
+> **Project status:** M2 Flutter foundation is implemented and verified by GitHub Actions (dependency resolution, Stacked generation, Flutter analysis and widget tests all passed). Local Flutter/Dart SDK is unavailable in the current execution environment, so validation was performed in CI. Core study workflows and the local database are still pending.
 
 ## Project Overview
 
@@ -137,7 +137,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 |---|---|---|
 | M0 | Inspect permanent references and target repository | [~] Representative files inspected; deeper inspection continues as needed |
 | M1 | Initialize project documentation and feature roadmap | [~] README and roadmap created |
-| M2 | Flutter foundation source, Android scaffold, generated Stacked setup, theme, glass surface and dashboard design base | [~] Source and generated files committed; Flutter analysis/tests await an SDK-enabled environment |
+| M2 | Flutter foundation source, Android scaffold, generated Stacked setup, theme, glass surface and dashboard design base | ☒ Implemented; GitHub Actions analysis and widget tests passed |
 | M3 | Drift/SQLite database, schema, migrations and repositories | [ ] |
 | M4 | Subjects management | [ ] |
 | M5 | Weekly timetable | [ ] |
@@ -175,7 +175,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 
 - [x] Android platform host project is present.
 - [x] Stacked generated route and locator files are present; CI successfully regenerated them.
-- [ ] Flutter analysis currently fails on one unused import and Flutter SDK deprecation info diagnostics; widget tests were skipped after analysis failed. CI is configured to allow SDK informational diagnostics while still failing on warnings/errors.
+- [x] GitHub Actions run #5 passed dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos`, and `flutter test` on Flutter 3.50.1 / Dart 3.14.0. Local execution remains unavailable because this environment has no Flutter/Dart SDK.
 - [ ] Core feature workflows and local database remain pending.
 - [ ] Final Drift schema and migration details await implementation.
 - [ ] Current SVG illustration is a lightweight layered vector with a floating/tilt animation; richer per-feature icon set remains pending.
@@ -185,7 +185,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 | Area | Flutter | Backend | Testing |
 |---|---|---|---|
 | Repository/documentation | [~] README roadmap created | N/A | Not applicable |
-| Flutter foundation / dashboard design base | [~] Source, Android host and generated Stacked files committed; app bootstrap wired to Stacked router | N/A | CI: dependency resolution and code generation passed; analysis failed; widget tests skipped |
+| Flutter foundation / dashboard design base | ☒ Source, Android host and generated Stacked files committed; app bootstrap wired to Stacked router | N/A | CI run #5: dependency resolution, code generation, analysis and widget tests passed |
 | Local database | Pending | N/A | Not run |
 | Core features | Pending | N/A | Not run |
 | Offline verification | Pending | N/A | Not run |
@@ -209,15 +209,16 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Added a layered SVG book illustration with a subtle floating/tilt animation.
 - No study feature workflow, database or backend was fabricated; feature implementation remains pending.
 - Local tests: not run because Flutter and Dart SDKs are not installed in the execution environment.
-- GitHub Actions on 2026-11-30: `flutter pub get` and Stacked code generation passed on Flutter 3.50.1 / Dart 3.14.0. `flutter analyze` failed due one unused import plus SDK deprecation info diagnostics; widget tests were skipped. Fix is in progress; M2 remains incomplete.
+- GitHub Actions run #5 on 2026-11-30: dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos` and `flutter test` all passed on Flutter 3.50.1 / Dart 3.14.0. Local tests remain unavailable because Flutter/Dart are not installed in the execution environment.
 - Foundation source commit: `127f744a0ee6b818babe52b77d58b348414255bc` (later README and bootstrap commits record the final state).
 
-### 2026-11-30 — CI diagnostics and cleanup (in progress)
+### 2026-11-30 — M2 Flutter foundation verified
 
-- Inspected the first GitHub Actions logs. Dependency installation and Stacked generation succeeded.
-- Identified an unused import in `glass_surface.dart`; Flutter 3.50.1 also reports informational deprecation diagnostics for `package:flutter/material.dart` imports.
-- Updated CI to treat SDK informational diagnostics as non-fatal while preserving failure on analyzer warnings/errors; widget tests must still run after analysis.
-- M2 remains open until a clean CI run completes both analysis and widget tests.
+- Fixed the analyzer issue and configured CI to allow Flutter SDK informational diagnostics while still failing on warnings/errors.
+- Verified GitHub Actions run #5 (`46456855358`): dependency installation, Stacked code generation, Flutter analysis and widget tests all completed successfully.
+- CI environment: Flutter 3.50.1 / Dart 3.14.0. All job steps reported success.
+- M2 is now complete. Local test execution remains unavailable because Flutter/Dart are not installed in the development container.
+- Next milestone: M3 — Drift/SQLite schema, migrations and repository layer.
 
 ## Project Rules
 
