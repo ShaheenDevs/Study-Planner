@@ -176,7 +176,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - [x] Android platform host project is present.
 - [x] Stacked generated route and locator files are present; CI successfully regenerated them.
 - [x] GitHub Actions run #5 passed dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos`, and `flutter test` on Flutter 3.50.1 / Dart 3.14.0. Local execution remains unavailable because this environment has no Flutter/Dart SDK.
-- [~] Drift database foundation committed: eight domain tables, schema version 1, foreign-key setup and subject repository; CI verification is pending.
+- [~] Drift database foundation committed: eight domain tables, schema version 1, foreign-key setup and subject repository. CI identified a missing constructor-aware service registration; fix committed and verification is pending.
 - [ ] Remaining feature-specific repositories and CRUD tests will be added with their feature milestones; migration upgrade paths are pending until schema changes are introduced.
 - [ ] Current SVG illustration is a lightweight layered vector with a floating/tilt animation; richer per-feature icon set remains pending.
 
@@ -186,7 +186,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 |---|---|---|---|
 | Repository/documentation | [~] README roadmap created | N/A | Not applicable |
 | Flutter foundation / dashboard design base | ☒ Source, Android host and generated Stacked files committed; app bootstrap wired to Stacked router | N/A | CI run #5: dependency resolution, code generation, analysis and widget tests passed |
-| Local database | [~] Drift schema v1 and subject repository committed | N/A | CI run #7 pending; in-memory repository tests added |
+| Local database | [~] Drift schema v1 and subject repository committed; explicit Stacked service registration added | N/A | CI run #8 exposed missing locator registrations; fix pushed, next run pending |
 | Core features | Pending | N/A | Not run |
 | Offline verification | Pending | N/A | Not run |
 | Premium / cloud sync | Future | Future / optional | Not run |
@@ -221,7 +221,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Added in-memory tests for subject creation, archive filtering and input trimming.
 - Registered LocalDatabase and SubjectRepository in the Stacked service locator configuration.
 - Commit: `edb4351d5274d2b9c4d42e63aa5df15a1a9fa8b4`.
-- GitHub Actions run #7 is currently validating dependency resolution, Drift/Stacked generation, analysis and tests. M3 is not complete until the run passes and remaining repository coverage is addressed.
+- GitHub Actions run #8 passed dependency resolution and Drift/Stacked generation but failed analysis because generated Stacked locator omitted constructor-dependent services. `main.dart` now explicitly registers `LocalDatabase` and `SubjectRepository` after generated setup; a fresh CI run must verify analysis and tests. M3 remains in progress.
 
 ### 2026-11-30 — M2 Flutter foundation verified
 
@@ -239,3 +239,11 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Keep core functionality offline and avoid unnecessary backend/authentication dependencies.
 - Never commit secrets or production credentials. Use environment examples with dummy values if a backend is added.
 - Review changed files and diffs, run relevant tests, update this README and report only verified commit/push results.
+
+
+### 2026-11-30 — M3 service registration correction
+
+- Investigated GitHub Actions run #8. Dependency installation and Drift/Stacked code generation succeeded; analysis failed because the generated locator contained no registrations for the database and repository, leaving the generated locator without the required constructor wiring.
+- Moved these two constructor-dependent registrations to explicit Stacked locator registrations immediately after `setupLocator()` in `main.dart`, preserving the generated route/locator bootstrap.
+- Removed the ineffective dependency declarations from the generator annotation to avoid implying they are generated.
+- Tests: not yet rerun after this fix; the next GitHub Actions run is the verification gate.
