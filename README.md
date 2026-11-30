@@ -209,7 +209,7 @@ Flutter foundation source is present. With Flutter SDK installed, run `flutter c
 - Added a layered SVG book illustration with a subtle floating/tilt animation.
 - No study feature workflow, database or backend was fabricated; feature implementation remains pending.
 - Tests: not run because Flutter and Dart SDKs are not installed in the execution environment. Android host project and Stacked generated files still require Flutter tooling.
-- Commit: pending confirmation.
+- Commit: `127f744a0ee6b818babe52b77d58b348414255bc` (foundation source commit; README follow-up records the final milestone state).
 
 ## Project Rules
 

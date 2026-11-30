@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'app/app.dart';
 import 'ui/common/app_theme.dart';
 import 'ui/views/dashboard/dashboard_view.dart';
 
