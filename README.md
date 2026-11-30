@@ -173,9 +173,9 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 
 ## Known Issues and Blockers
 
-- [ ] Android platform host project has not yet been generated; run `flutter create . --platforms=android` with the Flutter SDK.
-- [ ] Stacked generated files have not yet been produced by build_runner.
-- [ ] Flutter analysis and widget tests have not yet been executed. A GitHub Actions workflow (`.github/workflows/flutter-ci.yml`) now runs dependency resolution, Stacked code generation, analysis and widget tests on pushes and pull requests; its first run still needs to be observed.
+- [x] Android platform host project is present.
+- [x] Stacked generated route and locator files are present; CI successfully regenerated them.
+- [ ] Flutter analysis currently fails on one unused import and Flutter SDK deprecation info diagnostics; widget tests were skipped after analysis failed. CI is configured to allow SDK informational diagnostics while still failing on warnings/errors.
 - [ ] Core feature workflows and local database remain pending.
 - [ ] Final Drift schema and migration details await implementation.
 - [ ] Current SVG illustration is a lightweight layered vector with a floating/tilt animation; richer per-feature icon set remains pending.
@@ -185,7 +185,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 | Area | Flutter | Backend | Testing |
 |---|---|---|---|
 | Repository/documentation | [~] README roadmap created | N/A | Not applicable |
-| Flutter foundation / dashboard design base | [~] Source, Android host and generated Stacked files committed; app bootstrap wired to Stacked router | N/A | CI workflow added; first run not yet observed |
+| Flutter foundation / dashboard design base | [~] Source, Android host and generated Stacked files committed; app bootstrap wired to Stacked router | N/A | CI: dependency resolution and code generation passed; analysis failed; widget tests skipped |
 | Local database | Pending | N/A | Not run |
 | Core features | Pending | N/A | Not run |
 | Offline verification | Pending | N/A | Not run |
@@ -208,8 +208,16 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Added pastel blue/lavender/mint theme tokens, reusable frosted-glass surface and gradient backdrop.
 - Added a layered SVG book illustration with a subtle floating/tilt animation.
 - No study feature workflow, database or backend was fabricated; feature implementation remains pending.
-- Tests: not run because Flutter and Dart SDKs are not installed in the execution environment. Android host project and Stacked generated files still require Flutter tooling.
-- Commit: `127f744a0ee6b818babe52b77d58b348414255bc` (foundation source commit; README follow-up records the final milestone state).
+- Local tests: not run because Flutter and Dart SDKs are not installed in the execution environment.
+- GitHub Actions on 2026-11-30: `flutter pub get` and Stacked code generation passed on Flutter 3.50.1 / Dart 3.14.0. `flutter analyze` failed due one unused import plus SDK deprecation info diagnostics; widget tests were skipped. Fix is in progress; M2 remains incomplete.
+- Foundation source commit: `127f744a0ee6b818babe52b77d58b348414255bc` (later README and bootstrap commits record the final state).
+
+### 2026-11-30 — CI diagnostics and cleanup (in progress)
+
+- Inspected the first GitHub Actions logs. Dependency installation and Stacked generation succeeded.
+- Identified an unused import in `glass_surface.dart`; Flutter 3.50.1 also reports informational deprecation diagnostics for `package:flutter/material.dart` imports.
+- Updated CI to treat SDK informational diagnostics as non-fatal while preserving failure on analyzer warnings/errors; widget tests must still run after analysis.
+- M2 remains open until a clean CI run completes both analysis and widget tests.
 
 ## Project Rules
 
