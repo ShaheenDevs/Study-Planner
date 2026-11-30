@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:stacked_services/stacked_services.dart';
 
+import 'app/app.locator.dart';
+import 'app/app.router.dart';
 import 'ui/common/app_theme.dart';
-import 'ui/views/dashboard/dashboard_view.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await setupLocator();
   runApp(const StudyPlannerApp());
 }
 
@@ -17,7 +20,10 @@ class StudyPlannerApp extends StatelessWidget {
       title: 'Study Planner',
       debugShowCheckedModeBanner: false,
       theme: StudyPlannerTheme.light,
-      home: const DashboardView(),
+      initialRoute: Routes.dashboardView,
+      onGenerateRoute: StackedRouter().onGenerateRoute,
+      navigatorKey: StackedService.navigatorKey,
+      navigatorObservers: [StackedService.routeObserver],
     );
   }
 }

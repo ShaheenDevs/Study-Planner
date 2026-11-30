@@ -2,7 +2,7 @@
 
 An offline-first Flutter study planning and productivity app for Android. Study Planner helps students organize subjects, plan weekly timetables, schedule study sessions, manage assignments and exams, keep notes, and understand their study progress.
 
-> **Project status:** Flutter foundation source has been added in M2. The Android platform scaffold and generated Stacked files still need local Flutter tooling to be generated and verified. Feature statuses below reflect the actual repository state; a feature is not complete merely because its UI is present.
+> **Project status:** Flutter foundation source, Android platform scaffold and generated Stacked route/locator files are present. The app entry point now follows the reference repository's Stacked router and locator bootstrap. Flutter analysis and tests remain unverified because the current execution environment has no Flutter/Dart SDK. Feature statuses below reflect the actual repository state; a feature is not complete merely because its UI is present.
 
 ## Project Overview
 
@@ -137,7 +137,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 |---|---|---|
 | M0 | Inspect permanent references and target repository | [~] Representative files inspected; deeper inspection continues as needed |
 | M1 | Initialize project documentation and feature roadmap | [~] README created; Flutter source still absent |
-| M2 | Flutter foundation source, Stacked view/viewmodel, app theme, glass surface and dashboard design base | [~] Source committed; platform scaffold, code generation and tests await Flutter SDK verification |
+| M2 | Flutter foundation source, Android scaffold, generated Stacked setup, theme, glass surface and dashboard design base | [~] Source and generated files committed; Flutter analysis/tests await an SDK-enabled environment |
 | M3 | Drift/SQLite database, schema, migrations and repositories | [ ] |
 | M4 | Subjects management | [ ] |
 | M5 | Weekly timetable | [ ] |
@@ -169,7 +169,7 @@ No backend repository or API is required for the initial release. Core features 
 
 ## Installation and Setup
 
-Flutter foundation source is present. With Flutter SDK installed, run `flutter create . --platforms=android` from the repository root to generate the Android host project, then run `flutter pub get`, `dart run build_runner build --delete-conflicting-outputs`, `flutter analyze` and `flutter test`. No backend setup is needed for the initial release.
+Flutter source, Android host project and generated Stacked files are present. With Flutter SDK installed, run `flutter pub get`, `dart run build_runner build --delete-conflicting-outputs`, `flutter analyze` and `flutter test` from the repository root. No backend setup is needed for the initial release.
 
 ## Known Issues and Blockers
 
@@ -185,7 +185,7 @@ Flutter foundation source is present. With Flutter SDK installed, run `flutter c
 | Area | Flutter | Backend | Testing |
 |---|---|---|---|
 | Repository/documentation | [~] README roadmap created | N/A | Not applicable |
-| Flutter foundation / dashboard design base | [~] Source files committed; Android host generation pending | N/A | Not run (Flutter SDK unavailable) |
+| Flutter foundation / dashboard design base | [~] Source, Android host and generated Stacked files committed; app bootstrap wired to Stacked router | N/A | Not run (Flutter SDK unavailable) |
 | Local database | Pending | N/A | Not run |
 | Core features | Pending | N/A | Not run |
 | Offline verification | Pending | N/A | Not run |
