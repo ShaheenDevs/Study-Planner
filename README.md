@@ -2,7 +2,7 @@
 
 An offline-first Flutter study planning and productivity app for Android. Study Planner helps students organize subjects, plan weekly timetables, schedule study sessions, manage assignments and exams, keep notes, and understand their study progress.
 
-> **Project status:** Planning and repository initialization. The repository currently contains no Flutter application source. Feature statuses below reflect the actual repository state; a feature is not complete merely because it is planned or designed.
+> **Project status:** Flutter foundation source has been added in M2. The Android platform scaffold and generated Stacked files still need local Flutter tooling to be generated and verified. Feature statuses below reflect the actual repository state; a feature is not complete merely because its UI is present.
 
 ## Project Overview
 
@@ -137,7 +137,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 |---|---|---|
 | M0 | Inspect permanent references and target repository | [~] Representative files inspected; deeper inspection continues as needed |
 | M1 | Initialize project documentation and feature roadmap | [~] README created; Flutter source still absent |
-| M2 | Flutter scaffold, Stacked setup, app theme, routing and base UI | [ ] |
+| M2 | Flutter foundation source, Stacked view/viewmodel, app theme, glass surface and dashboard design base | [~] Source committed; platform scaffold, code generation and tests await Flutter SDK verification |
 | M3 | Drift/SQLite database, schema, migrations and repositories | [ ] |
 | M4 | Subjects management | [ ] |
 | M5 | Weekly timetable | [ ] |
@@ -169,21 +169,23 @@ No backend repository or API is required for the initial release. Core features 
 
 ## Installation and Setup
 
-The Flutter project scaffold has not yet been added. Setup instructions will be added after the Flutter app and dependencies are created. No backend setup is needed for the initial release.
+Flutter foundation source is present. With Flutter SDK installed, run `flutter create . --platforms=android` from the repository root to generate the Android host project, then run `flutter pub get`, `dart run build_runner build --delete-conflicting-outputs`, `flutter analyze` and `flutter test`. No backend setup is needed for the initial release.
 
 ## Known Issues and Blockers
 
-- [ ] Flutter application source is not yet present in this repository.
-- [ ] No database, UI screens, feature logic or tests have been implemented yet.
+- [ ] Android platform host project has not yet been generated; run `flutter create . --platforms=android` with the Flutter SDK.
+- [ ] Stacked generated files have not yet been produced by build_runner.
+- [ ] Flutter analysis and widget tests have not yet been executed because Flutter/Dart SDK is unavailable in the current development environment.
+- [ ] Core feature workflows and local database remain pending.
 - [ ] Final Drift schema and migration details await implementation.
-- [ ] Animated SVG asset approach and dependencies will be selected during UI foundation after confirming compatibility and performance.
+- [ ] Current SVG illustration is a lightweight layered vector with a floating/tilt animation; richer per-feature icon set remains pending.
 
 ## Development Progress
 
 | Area | Flutter | Backend | Testing |
 |---|---|---|---|
 | Repository/documentation | [~] README roadmap created | N/A | Not applicable |
-| App scaffold and navigation | Pending | N/A | Not run |
+| Flutter foundation / dashboard design base | [~] Source files committed; Android host generation pending | N/A | Not run (Flutter SDK unavailable) |
 | Local database | Pending | N/A | Not run |
 | Core features | Pending | N/A | Not run |
 | Offline verification | Pending | N/A | Not run |
@@ -194,11 +196,20 @@ The Flutter project scaffold has not yet been added. Setup instructions will be 
 ### 2026-11-30 — Project baseline and roadmap
 
 - Confirmed the target repository resolves to `ShaheenDevs/Study-Planner`, public, default branch `main`; connected GitHub permissions report push access.
-- Confirmed the repository is currently empty (0 KB); no existing application code was available to modify.
+- Confirmed the repository initially contained only the README; no existing application code was overwritten.
 - Revisited the permanent Flutter and Node.js reference repositories and inspected their manifests and representative architecture files.
-- Recorded the Study Planner feature list, offline-first architecture, free/premium boundaries, visual design direction and development roadmap in this README.
-- Tests: not run; no Flutter source exists yet.
-- Commit: recorded by the GitHub operation that creates this README.
+- Recorded the Study Planner feature list, offline-first architecture, free/premium boundaries, visual design direction and development roadmap.
+- Commit: `c6f422939f154b89ad8f1dae19a93b83bf381e69`.
+
+### 2026-11-30 — M2 Flutter foundation (partial)
+
+- Added Flutter package configuration with Stacked, stacked_services and flutter_svg; added analyzer rules and Flutter/Dart ignores.
+- Added the Stacked app declaration and a `StackedView` / `BaseViewModel` dashboard foundation.
+- Added pastel blue/lavender/mint theme tokens, reusable frosted-glass surface and gradient backdrop.
+- Added a layered SVG book illustration with a subtle floating/tilt animation.
+- No study feature workflow, database or backend was fabricated; feature implementation remains pending.
+- Tests: not run because Flutter and Dart SDKs are not installed in the execution environment. Android host project and Stacked generated files still require Flutter tooling.
+- Commit: pending confirmation.
 
 ## Project Rules
 
