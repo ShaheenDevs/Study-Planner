@@ -169,13 +169,13 @@ No backend repository or API is required for the initial release. Core features 
 
 ## Installation and Setup
 
-Flutter source, Android host project and generated Stacked files are present. With Flutter SDK installed, run `flutter pub get`, `dart run build_runner build --delete-conflicting-outputs`, `flutter analyze` and `flutter test` from the repository root. No backend setup is needed for the initial release.
+Flutter source, Android host project and generated Stacked files are present. GitHub Actions is configured to run `flutter pub get`, Stacked code generation, `flutter analyze` and `flutter test` on pushes and pull requests. If running locally, use the same commands from the repository root. No backend setup is needed for the initial release.
 
 ## Known Issues and Blockers
 
 - [ ] Android platform host project has not yet been generated; run `flutter create . --platforms=android` with the Flutter SDK.
 - [ ] Stacked generated files have not yet been produced by build_runner.
-- [ ] Flutter analysis and widget tests have not yet been executed because Flutter/Dart SDK is unavailable in the current development environment.
+- [ ] Flutter analysis and widget tests have not yet been executed. A GitHub Actions workflow (`.github/workflows/flutter-ci.yml`) now runs dependency resolution, Stacked code generation, analysis and widget tests on pushes and pull requests; its first run still needs to be observed.
 - [ ] Core feature workflows and local database remain pending.
 - [ ] Final Drift schema and migration details await implementation.
 - [ ] Current SVG illustration is a lightweight layered vector with a floating/tilt animation; richer per-feature icon set remains pending.
@@ -185,7 +185,7 @@ Flutter source, Android host project and generated Stacked files are present. Wi
 | Area | Flutter | Backend | Testing |
 |---|---|---|---|
 | Repository/documentation | [~] README roadmap created | N/A | Not applicable |
-| Flutter foundation / dashboard design base | [~] Source, Android host and generated Stacked files committed; app bootstrap wired to Stacked router | N/A | Not run (Flutter SDK unavailable) |
+| Flutter foundation / dashboard design base | [~] Source, Android host and generated Stacked files committed; app bootstrap wired to Stacked router | N/A | CI workflow added; first run not yet observed |
 | Local database | Pending | N/A | Not run |
 | Core features | Pending | N/A | Not run |
 | Offline verification | Pending | N/A | Not run |
