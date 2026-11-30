@@ -1,13 +1,36 @@
+import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:study_planner/app/app.locator.dart';
+import 'package:study_planner/data/local/database/local_database.dart';
+import 'package:study_planner/data/repositories/subject_repository.dart';
 import 'package:study_planner/main.dart';
 
 void main() {
-  testWidgets('Study Planner launches with its design foundation',
+  late LocalDatabase database;
+
+  setUpAll(() async {
+    await setupLocator();
+    database = LocalDatabase.forTesting(NativeDatabase.memory());
+    locator.registerLazySingleton<LocalDatabase>(() => database);
+    locator.registerLazySingleton<SubjectRepository>(
+      () => SubjectRepository(locator<LocalDatabase>()),
+    );
+  });
+
+  tearDownAll(() async {
+    await database.close();
+    await locator.reset();
+  });
+
+  testWidgets('Study Planner launches with its design foundation and subjects',
       (tester) async {
     await tester.pumpWidget(const StudyPlannerApp());
+    await tester.pump();
 
     expect(find.text('Study Planner'), findsOneWidget);
     expect(find.text('Your study space'), findsOneWidget);
     expect(find.text('A little progress\nevery day adds up.'), findsOneWidget);
+    expect(find.text('My subjects'), findsOneWidget);
+    expect(find.text('Add subject'), findsOneWidget);
   });
 }

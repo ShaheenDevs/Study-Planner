@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:stacked/stacked.dart';
 
+import '../../../data/local/database/local_database.dart';
+import '../../../data/repositories/subject_repository.dart';
+import '../../../app/app.locator.dart';
+
 import '../../common/app_colors.dart';
 import '../../widgets/common/glass_surface.dart';
 import 'dashboard_viewmodel.dart';
@@ -66,6 +70,9 @@ class DashboardView extends StackedView<DashboardViewModel> {
                     ),
                   ),
                   const SizedBox(height: 18),
+                  const SizedBox(height: 22),
+                  _SubjectsSection(viewModel: viewModel),
+                  const SizedBox(height: 18),
                   const _FoundationNote(),
                 ],
               ),
@@ -78,7 +85,7 @@ class DashboardView extends StackedView<DashboardViewModel> {
 
   @override
   DashboardViewModel viewModelBuilder(BuildContext context) =>
-      DashboardViewModel();
+      DashboardViewModel(locator<SubjectRepository>());
 }
 
 class _PastelBackdrop extends StatelessWidget {
@@ -292,5 +299,227 @@ class _FoundationNote extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+
+class _SubjectsSection extends StatelessWidget {
+  const _SubjectsSection({required this.viewModel});
+
+  final DashboardViewModel viewModel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                'My subjects',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+            FilledButton.icon(
+              onPressed: () => _showSubjectDialog(context, viewModel),
+              icon: const Icon(Icons.add_rounded, size: 18),
+              label: const Text('Add subject'),
+              style: FilledButton.styleFrom(
+                backgroundColor: kcPrimaryDark,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        StreamBuilder<List<Subject>>(
+          stream: viewModel.subjects,
+          builder: (context, snapshot) {
+            if (snapshot.hasError) {
+              return GlassSurface(
+                child: Text(
+                  'Could not load subjects. Please try again.',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              );
+            }
+            if (!snapshot.hasData) {
+              return const GlassSurface(
+                child: Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(12),
+                    child: CircularProgressIndicator(),
+                  ),
+                ),
+              );
+            }
+            final subjects = snapshot.data!;
+            if (subjects.isEmpty) {
+              return const GlassSurface(
+                child: Row(
+                  children: [
+                    Icon(Icons.menu_book_rounded, color: kcPrimaryDark, size: 25),
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        'No subjects yet. Add your first subject to start organizing your study plan.',
+                        style: TextStyle(color: kcInk, height: 1.4),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }
+            return Column(
+              children: [
+                for (final subject in subjects) ...[
+                  GlassSurface(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 42,
+                          height: 42,
+                          decoration: BoxDecoration(
+                            color: Color(subject.colorValue).withValues(alpha: 0.18),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Icon(
+                            Icons.menu_book_rounded,
+                            color: Color(subject.colorValue),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                subject.name,
+                                style: const TextStyle(
+                                  color: kcInk,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 15,
+                                ),
+                              ),
+                              if ((subject.description ?? '').trim().isNotEmpty)
+                                Text(
+                                  subject.description!,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(color: kcMuted, fontSize: 12),
+                                ),
+                            ],
+                          ),
+                        ),
+                        PopupMenuButton<String>(
+                          tooltip: 'Subject actions',
+                          onSelected: (action) async {
+                            if (action == 'edit') {
+                              await _showSubjectDialog(context, viewModel, subject: subject);
+                            } else if (action == 'archive') {
+                              await viewModel.archiveSubject(subject.id);
+                            }
+                          },
+                          itemBuilder: (context) => const [
+                            PopupMenuItem(value: 'edit', child: Text('Edit')),
+                            PopupMenuItem(value: 'archive', child: Text('Archive')),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                ],
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+Future<void> _showSubjectDialog(
+  BuildContext context,
+  DashboardViewModel viewModel, {
+  Subject? subject,
+}) async {
+  final controller = TextEditingController(text: subject?.name ?? '');
+  final descriptionController =
+      TextEditingController(text: subject?.description ?? '');
+  final formKey = GlobalKey<FormState>();
+  try {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(subject == null ? 'Add subject' : 'Edit subject'),
+        content: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                controller: controller,
+                autofocus: true,
+                maxLength: 120,
+                decoration: const InputDecoration(
+                  labelText: 'Subject name',
+                  hintText: 'e.g. Mathematics',
+                ),
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Enter a subject name';
+                  }
+                  return null;
+                },
+              ),
+              TextField(
+                controller: descriptionController,
+                maxLines: 2,
+                decoration: const InputDecoration(
+                  labelText: 'Description (optional)',
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () {
+              if (formKey.currentState!.validate()) {
+                Navigator.pop(dialogContext, true);
+              }
+            },
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    if (result == true) {
+      final name = controller.text.trim();
+      final description = descriptionController.text.trim();
+      if (subject == null) {
+        await viewModel.addSubject(
+          name,
+          description: description.isEmpty ? null : description,
+        );
+      } else {
+        await viewModel.updateSubject(
+          subject,
+          name,
+          description: description.isEmpty ? null : description,
+        );
+      }
+    }
+  } finally {
+    controller.dispose();
+    descriptionController.dispose();
   }
 }

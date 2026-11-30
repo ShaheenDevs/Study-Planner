@@ -35,6 +35,22 @@ void main() {
     expect(subjects, isEmpty);
   });
 
+  test('updates a subject name and description', () async {
+    final id = await repository.create(name: 'Biology');
+    final subject = await (database.select(database.subjects)
+          ..where((row) => row.id.equals(id)))
+        .getSingleOrNull();
+    await repository.update(subject!.copyWith(name: 'Advanced Biology'));
+    final subjects = await repository.watchActive().first;
+    expect(subjects.single.name, 'Advanced Biology');
+  });
+
+  test('deletes a subject permanently', () async {
+    final id = await repository.create(name: 'History');
+    await repository.delete(id);
+    expect(await repository.watchActive().first, isEmpty);
+  });
+
   test('trims subject names before saving', () async {
     await repository.create(name: '  Chemistry  ');
 
