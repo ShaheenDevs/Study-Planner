@@ -136,7 +136,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 | Milestone | Scope | Status |
 |---|---|---|
 | M0 | Inspect permanent references and target repository | [~] Representative files inspected; deeper inspection continues as needed |
-| M1 | Initialize project documentation and feature roadmap | [~] README created; Flutter source still absent |
+| M1 | Initialize project documentation and feature roadmap | [~] README and roadmap created |
 | M2 | Flutter foundation source, Android scaffold, generated Stacked setup, theme, glass surface and dashboard design base | [~] Source and generated files committed; Flutter analysis/tests await an SDK-enabled environment |
 | M3 | Drift/SQLite database, schema, migrations and repositories | [ ] |
 | M4 | Subjects management | [ ] |
