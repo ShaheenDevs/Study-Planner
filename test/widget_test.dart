@@ -1,4 +1,5 @@
 import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_planner/app/app.locator.dart';
 import 'package:study_planner/data/local/database/local_database.dart';
@@ -35,6 +36,6 @@ void main() {
 
     // Dispose the dashboard's repeating illustration animation before teardown.
     await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1));
   });
 }
