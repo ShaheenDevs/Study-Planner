@@ -2,7 +2,7 @@
 
 An offline-first Flutter study planning and productivity app for Android. Study Planner helps students organize subjects, plan weekly timetables, schedule study sessions, manage assignments and exams, keep notes, and understand their study progress.
 
-> **Project status:** M2 Flutter foundation is implemented and verified by GitHub Actions (dependency resolution, Stacked generation, Flutter analysis and widget tests all passed). Local Flutter/Dart SDK is unavailable in the current execution environment, so validation was performed in CI. Core study workflows and the local database are still pending.
+> **Project status:** M2 Flutter foundation is implemented and verified by GitHub Actions (dependency resolution, Stacked generation, Flutter analysis and widget tests all passed). Local Flutter/Dart SDK is unavailable in the current execution environment, so validation was performed in CI. Core study workflows are still pending. The initial local database foundation (schema v1, Drift migration strategy, subject repository and tests) is implemented and verified in CI.
 
 ## Project Overview
 
@@ -138,7 +138,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 | M0 | Inspect permanent references and target repository | [~] Representative files inspected; deeper inspection continues as needed |
 | M1 | Initialize project documentation and feature roadmap | [~] README and roadmap created |
 | M2 | Flutter foundation source, Android scaffold, generated Stacked setup, theme, glass surface and dashboard design base | ☒ Implemented; GitHub Actions analysis and widget tests passed |
-| M3 | Drift/SQLite database, schema, migrations and repositories | [~] Initial schema and subject repository committed; CI verification and remaining repository coverage pending |
+| M3 | Drift/SQLite database, schema, migrations and repositories | ☒ Initial schema, migration strategy, subject repository and tests implemented; CI verified |
 | M4 | Subjects management | [ ] |
 | M5 | Weekly timetable | [ ] |
 | M6 | Study session scheduling and tracking | [ ] |
@@ -176,7 +176,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - [x] Android platform host project is present.
 - [x] Stacked generated route and locator files are present; CI successfully regenerated them.
 - [x] GitHub Actions run #5 passed dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos`, and `flutter test` on Flutter 3.50.1 / Dart 3.14.0. Local execution remains unavailable because this environment has no Flutter/Dart SDK.
-- [~] Drift database foundation committed: eight domain tables, schema version 1, foreign-key setup and subject repository. CI identified a missing constructor-aware service registration; fix committed and verification is pending.
+- [x] Drift database foundation: eight domain tables, schema version 1, foreign-key setup, initial migration strategy, subject repository and in-memory repository tests. GitHub Actions run #9 passed analysis and the full test suite after explicit service registration.
 - [ ] Remaining feature-specific repositories and CRUD tests will be added with their feature milestones; migration upgrade paths are pending until schema changes are introduced.
 - [ ] Current SVG illustration is a lightweight layered vector with a floating/tilt animation; richer per-feature icon set remains pending.
 
@@ -186,7 +186,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 |---|---|---|---|
 | Repository/documentation | [~] README roadmap created | N/A | Not applicable |
 | Flutter foundation / dashboard design base | ☒ Source, Android host and generated Stacked files committed; app bootstrap wired to Stacked router | N/A | CI run #5: dependency resolution, code generation, analysis and widget tests passed |
-| Local database | [~] Drift schema v1 and subject repository committed; explicit Stacked service registration added | N/A | CI run #8 exposed missing locator registrations; fix pushed, next run pending |
+| Local database | ☒ Drift schema v1, migration strategy, subject repository and explicit Stacked service registration | N/A | CI run #9: dependency resolution, code generation, analysis and tests passed |
 | Core features | Pending | N/A | Not run |
 | Offline verification | Pending | N/A | Not run |
 | Premium / cloud sync | Future | Future / optional | Not run |
@@ -220,8 +220,9 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Added the first SubjectRepository with active-subject streaming, create, update, archive and delete operations.
 - Added in-memory tests for subject creation, archive filtering and input trimming.
 - Registered LocalDatabase and SubjectRepository in the Stacked service locator configuration.
+- GitHub Actions run #9 (`46477329265`) passed dependency resolution, Drift/Stacked code generation, `flutter analyze --no-fatal-infos` and `flutter test`, including the in-memory database/repository tests.
 - Commit: `edb4351d5274d2b9c4d42e63aa5df15a1a9fa8b4`.
-- GitHub Actions run #8 passed dependency resolution and Drift/Stacked generation but failed analysis because generated Stacked locator omitted constructor-dependent services. `main.dart` now explicitly registers `LocalDatabase` and `SubjectRepository` after generated setup; a fresh CI run must verify analysis and tests. M3 remains in progress.
+- GitHub Actions run #8 initially failed analysis because the generated Stacked locator omitted constructor-dependent services. `main.dart` now explicitly registers `LocalDatabase` and `SubjectRepository` after generated setup. GitHub Actions run #9 passed dependency resolution, code generation, analysis and the complete Flutter test suite; M3 is complete.
 
 ### 2026-11-30 — M2 Flutter foundation verified
 
@@ -247,3 +248,12 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Moved these two constructor-dependent registrations to explicit Stacked locator registrations immediately after `setupLocator()` in `main.dart`, preserving the generated route/locator bootstrap.
 - Removed the ineffective dependency declarations from the generator annotation to avoid implying they are generated.
 - Tests: not yet rerun after this fix; the next GitHub Actions run is the verification gate.
+
+
+### 2026-11-30 — M3 local database foundation verified
+
+- Verified GitHub Actions run #9 (`46477329265`) on commit `ab1067697de19cc65e7908f4dfbc3edbd336cb0c`: dependency installation, Drift/Stacked generation, Flutter analysis and the full test command all passed.
+- Confirmed the test suite includes the in-memory local database and SubjectRepository tests for create/watch, archive filtering and trimmed subject names.
+- Confirmed explicit Stacked registration for LocalDatabase and SubjectRepository is present and generated route files regenerate successfully.
+- M3 initial database foundation is complete. Additional feature-specific repositories and schema migrations will be introduced alongside the relevant feature milestones as the data model evolves.
+- Local Flutter/Dart execution remains unavailable in this environment; CI is the verified test environment.
