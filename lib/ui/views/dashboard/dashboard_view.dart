@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:stacked/stacked.dart';
 
+import '../../../app/app.locator.dart';
 import '../../../data/local/database/local_database.dart';
 import '../../../data/repositories/subject_repository.dart';
-import '../../../app/app.locator.dart';
 
 import '../../common/app_colors.dart';
 import '../../widgets/common/glass_surface.dart';
@@ -69,7 +69,6 @@ class DashboardView extends StackedView<DashboardViewModel> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 18),
                   const SizedBox(height: 22),
                   _SubjectsSection(viewModel: viewModel),
                   const SizedBox(height: 18),

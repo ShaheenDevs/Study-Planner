@@ -11,7 +11,8 @@ class DashboardViewModel extends BaseViewModel {
 
   String get greeting => 'Ready for a focused day?';
 
-  Stream<List<Subject>> get subjects => _subjectRepository.watchActive();
+  late final Stream<List<Subject>> subjects =
+      _subjectRepository.watchActive();
 
   Future<void> addSubject(String name, {String? description}) async {
     await runBusyFuture(

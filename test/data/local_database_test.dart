@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_planner/data/local/database/local_database.dart';
@@ -40,9 +41,13 @@ void main() {
     final subject = await (database.select(database.subjects)
           ..where((row) => row.id.equals(id)))
         .getSingleOrNull();
-    await repository.update(subject!.copyWith(name: 'Advanced Biology'));
+    await repository.update(subject!.copyWith(
+      name: 'Advanced Biology',
+      description: const Value('Cellular science'),
+    ));
     final subjects = await repository.watchActive().first;
     expect(subjects.single.name, 'Advanced Biology');
+    expect(subjects.single.description, 'Cellular science');
   });
 
   test('deletes a subject permanently', () async {
