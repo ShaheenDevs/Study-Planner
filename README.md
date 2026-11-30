@@ -2,7 +2,7 @@
 
 An offline-first Flutter study planning and productivity app for Android. Study Planner helps students organize subjects, plan weekly timetables, schedule study sessions, manage assignments and exams, keep notes, and understand their study progress.
 
-> **Project status:** M2 Flutter foundation is implemented and verified by GitHub Actions (dependency resolution, Stacked generation, Flutter analysis and widget tests all passed). Local Flutter/Dart SDK is unavailable in the current execution environment, so validation was performed in CI. Core study workflows are still pending. The initial local database foundation (schema v1, Drift migration strategy, subject repository and tests) is implemented and verified in CI.
+> **Project status:** M2 Flutter foundation is implemented and verified by GitHub Actions (dependency resolution, Stacked generation, Flutter analysis and widget tests all passed). Local Flutter/Dart SDK is unavailable in the current execution environment, so validation was performed in CI. M4 subject management is implemented and verified by GitHub Actions run #15 (six tests passed). The initial local database foundation (schema v1, Drift migration strategy, subject repository and tests) is implemented and verified in CI. Weekly timetable and subsequent study workflows remain pending.
 
 ## Project Overview
 
@@ -55,7 +55,7 @@ Legend: `☒` completed and tested · `[~]` implemented, testing incomplete · `
 
 ### Core Features
 
-- [~] Subject management: offline subject list with create, edit and archive actions implemented; CI verification and remaining UX coverage pending.
+- [x] Subject management: offline subject list with create, edit and archive actions; repository CRUD tests and dashboard widget test passed in CI run #15.
 - [ ] Weekly study timetable: create and manage recurring weekly schedule entries.
 - [ ] Study session scheduling and tracking: plan sessions and record completed study time.
 - [ ] Assignment and task management: create, update, complete and organize work.
@@ -139,7 +139,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 | M1 | Initialize project documentation and feature roadmap | [~] README and roadmap created |
 | M2 | Flutter foundation source, Android scaffold, generated Stacked setup, theme, glass surface and dashboard design base | ☒ Implemented; GitHub Actions analysis and widget tests passed |
 | M3 | Drift/SQLite database, schema, migrations and repositories | ☒ Initial schema, migration strategy, subject repository and tests implemented; CI verified |
-| M4 | Subjects management | [~] Dashboard subject list, create/edit/archive workflows and repository tests added; CI verification pending |
+| M4 | Subjects management | ☒ Dashboard subject list, create/edit/archive workflows and repository tests; CI run #15 passed |
 | M5 | Weekly timetable | [ ] |
 | M6 | Study session scheduling and tracking | [ ] |
 | M7 | Tasks, assignments and priorities | [ ] |
@@ -177,6 +177,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - [x] Stacked generated route and locator files are present; CI successfully regenerated them.
 - [x] GitHub Actions run #5 passed dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos`, and `flutter test` on Flutter 3.50.1 / Dart 3.14.0. Local execution remains unavailable because this environment has no Flutter/Dart SDK.
 - [x] Drift database foundation: eight domain tables, schema version 1, foreign-key setup, initial migration strategy, subject repository and in-memory repository tests. GitHub Actions run #9 passed analysis and the full test suite after explicit service registration.
+- [x] Subject management: create, update, archive and permanent-delete repository behavior is covered by in-memory tests; dashboard startup is covered by a widget test. GitHub Actions run #15 passed all six tests.
 - [ ] Remaining feature-specific repositories and CRUD tests will be added with their feature milestones; migration upgrade paths are pending until schema changes are introduced.
 - [ ] Current SVG illustration is a lightweight layered vector with a floating/tilt animation; richer per-feature icon set remains pending.
 
@@ -187,7 +188,8 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 | Repository/documentation | [~] README roadmap created | N/A | Not applicable |
 | Flutter foundation / dashboard design base | ☒ Source, Android host and generated Stacked files committed; app bootstrap wired to Stacked router | N/A | CI run #5: dependency resolution, code generation, analysis and widget tests passed |
 | Local database | ☒ Drift schema v1, migration strategy, subject repository and explicit Stacked service registration | N/A | CI run #9: dependency resolution, code generation, analysis and tests passed |
-| Core features | Pending | N/A | Not run |
+| Subject management (M4) | ☒ Dashboard workflows and repository operations implemented | N/A | CI run #15: analysis succeeded; all 6 tests passed |
+| Remaining core features | Pending | N/A | Not run |
 | Offline verification | Pending | N/A | Not run |
 | Premium / cloud sync | Future | Future / optional | Not run |
 
@@ -268,3 +270,15 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Added widget-test locator setup for the database-backed dashboard.
 - Commits: `4848be94221420ee6eaaa7b291b99be101c941e3`, `f5daf5bdae8845d0242d76346d49545a73ede5bd`.
 - CI verification is pending; M4 must not be marked complete until analysis and tests pass.
+
+
+### 2026-11-30 — M4 subject management verified
+
+- Completed the dashboard subject list backed by the Drift SubjectRepository stream.
+- Added subject creation and editing dialogs with required-name validation and optional descriptions, plus an archive action.
+- Confirmed repository coverage for create/watch, archive filtering, update, permanent delete and name trimming.
+- Fixed the dashboard widget test teardown by disposing the animated dashboard and allowing the Drift stream-close timer to complete.
+- Removed an SVG filter unsupported by the Flutter test renderer while preserving the book illustration.
+- GitHub Actions run #15 (`46481471998`) on commit `253af54992d5b6657a4167ae521db1ee7b4ed289` passed dependency installation, Stacked/Drift code generation, `flutter analyze --no-fatal-infos`, and `flutter test`.
+- Test result: 6 tests passed (5 local database/repository tests and 1 dashboard widget test). Analysis reported informational SDK deprecation notices only; the CI analysis step succeeded.
+- M4 is complete. Next milestone: M5 — weekly study timetable.
