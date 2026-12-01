@@ -2,7 +2,7 @@
 
 An offline-first Flutter study planning and productivity app for Android. Study Planner helps students organize subjects, plan weekly timetables, schedule study sessions, manage assignments and exams, keep notes, and understand their study progress.
 
-> **Project status:** M2 Flutter foundation is implemented and verified by GitHub Actions (dependency resolution, Stacked generation, Flutter analysis and widget tests all passed). Local Flutter/Dart SDK is unavailable in the current execution environment, so validation was performed in CI. M4 subject management is implemented and verified by GitHub Actions run #15 (six tests passed). The initial local database foundation (schema v1, Drift migration strategy, subject repository and tests) is implemented and verified in CI. Weekly timetable and subsequent study workflows remain pending.
+> **Project status:** M2 Flutter foundation, M3 local database foundation, M4 subject management and M5 weekly timetable are implemented and verified by GitHub Actions. M5 run #19 passed Stacked/Drift code generation, Flutter analysis and the complete test suite. Local Flutter/Dart SDK is unavailable in the current execution environment, so CI is the verification environment.
 
 ## Project Overview
 
@@ -56,7 +56,7 @@ Legend: `☒` completed and tested · `[~]` implemented, testing incomplete · `
 ### Core Features
 
 - [x] Subject management: offline subject list with create, edit and archive actions; repository CRUD tests and dashboard widget test passed in CI run #15.
-- [~] Weekly study timetable: weekly day selector, recurring subject periods, editing/removal and overlap protection are being implemented.
+- [x] Weekly study timetable: weekday selector, recurring subject periods linked to subjects, create/edit/remove workflows, chronological ordering and overlap/time validation; verified by CI run #19.
 - [ ] Study session scheduling and tracking: plan sessions and record completed study time.
 - [ ] Assignment and task management: create, update, complete and organize work.
 - [ ] Exam scheduling and countdowns.
@@ -140,7 +140,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 | M2 | Flutter foundation source, Android scaffold, generated Stacked setup, theme, glass surface and dashboard design base | ☒ Implemented; GitHub Actions analysis and widget tests passed |
 | M3 | Drift/SQLite database, schema, migrations and repositories | ☒ Initial schema, migration strategy, subject repository and tests implemented; CI verified |
 | M4 | Subjects management | ☒ Dashboard subject list, create/edit/archive workflows and repository tests; CI run #15 passed |
-| M5 | Weekly timetable | [~] Local recurring timetable entries, day selector and management UI in progress |
+| M5 | Weekly timetable | ☒ Recurring timetable repository, weekday selector, create/edit/remove UI, sorted entries and overlap validation; CI run #19 passed |
 | M6 | Study session scheduling and tracking | [ ] |
 | M7 | Tasks, assignments and priorities | [ ] |
 | M8 | Exams, countdowns and calendar | [ ] |
@@ -189,6 +189,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 | Flutter foundation / dashboard design base | ☒ Source, Android host and generated Stacked files committed; app bootstrap wired to Stacked router | N/A | CI run #5: dependency resolution, code generation, analysis and widget tests passed |
 | Local database | ☒ Drift schema v1, migration strategy, subject repository and explicit Stacked service registration | N/A | CI run #9: dependency resolution, code generation, analysis and tests passed |
 | Subject management (M4) | ☒ Dashboard workflows and repository operations implemented | N/A | CI run #15: analysis succeeded; all 6 tests passed |
+| Weekly timetable (M5) | ☒ Weekly schedule UI and repository operations implemented | N/A | CI run #19: code generation, analysis and tests passed |
 | Remaining core features | Pending | N/A | Not run |
 | Offline verification | Pending | N/A | Not run |
 | Premium / cloud sync | Future | Future / optional | Not run |
@@ -284,10 +285,12 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - M4 is complete. Next milestone: M5 — weekly study timetable.
 
 
-### 2026-12-01 — M5 weekly timetable (in progress)
+### 2026-12-01 — M5 weekly timetable verified
 
-- Inspected the existing Drift timetable table: entries already store a subject, weekday (1 Monday through 7 Sunday), start/end minute offsets, optional label/location and active state.
-- Reusing the existing schema, so no database version bump or destructive migration is required for this milestone.
-- Implementing the weekly day selector, recurring study-period creation/edit/removal, sorted daily schedule display and overlap validation.
-- Added a dedicated timetable repository with in-memory tests for weekday filtering/order, updates, deletion, adjacent periods and overlap/time validation.
-- M5 remains in progress until GitHub Actions analysis and tests pass.
+- Inspected and reused the existing Drift timetable table: each entry stores a subject, weekday (1 Monday through 7 Sunday), start/end minute offsets, optional label/location and active state. No schema migration or database version bump was required.
+- Added a dedicated TimetableRepository with weekday filtering, chronological ordering, create/update/delete operations, time validation and overlap protection. Adjacent non-overlapping periods are allowed.
+- Added a weekly timetable dashboard section with a Monday–Sunday selector, subject-linked recurring study periods, time pickers, optional labels/locations, edit and confirmed remove actions, loading/empty/error states.
+- Added in-memory repository tests covering weekday filtering/order, updates, deletion, adjacent periods, overlap rejection and invalid time ranges. The dashboard widget test also verifies the timetable section is present.
+- Fixed async exception assertions so validation tests await the returned futures, and normalized 24-hour minute offsets when initializing time pickers.
+- GitHub Actions run #19 (`46496921673`) on commit `50b77b3a1eedf43b93e55eb559e51a1bfad052b3` passed dependency installation, Stacked/Drift code generation, `flutter analyze --no-fatal-infos`, and `flutter test`.
+- M5 is complete. Next milestone: M6 — study session scheduling and tracking.
