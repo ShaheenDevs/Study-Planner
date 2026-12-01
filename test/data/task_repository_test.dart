@@ -93,7 +93,7 @@ void main() {
       throwsArgumentError,
     );
     await expectLater(
-      repository.create(title: 'x' * 181),
+      repository.create(title: List.filled(181, 'x').join()),
       throwsArgumentError,
     );
     await expectLater(
