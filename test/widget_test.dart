@@ -5,6 +5,7 @@ import 'package:study_planner/app/app.locator.dart';
 import 'package:study_planner/data/local/database/local_database.dart';
 import 'package:study_planner/data/repositories/subject_repository.dart';
 import 'package:study_planner/data/repositories/timetable_repository.dart';
+import 'package:study_planner/data/repositories/study_session_repository.dart';
 import 'package:study_planner/main.dart';
 
 void main() {
@@ -19,6 +20,9 @@ void main() {
     );
     locator.registerLazySingleton<TimetableRepository>(
       () => TimetableRepository(locator<LocalDatabase>()),
+    );
+    locator.registerLazySingleton<StudySessionRepository>(
+      () => StudySessionRepository(locator<LocalDatabase>()),
     );
   });
 
@@ -39,6 +43,8 @@ void main() {
     expect(find.text('Add subject'), findsOneWidget);
     expect(find.text('Weekly timetable'), findsOneWidget);
     expect(find.text('Add session'), findsOneWidget);
+    expect(find.text('Study sessions'), findsOneWidget);
+    expect(find.text('Plan session'), findsOneWidget);
 
     // Dispose the dashboard's repeating illustration animation before teardown.
     await tester.pumpWidget(const SizedBox.shrink());

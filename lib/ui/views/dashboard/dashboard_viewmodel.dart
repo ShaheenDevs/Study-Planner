@@ -4,12 +4,14 @@ import 'package:stacked/stacked.dart';
 import '../../../data/local/database/local_database.dart';
 import '../../../data/repositories/subject_repository.dart';
 import '../../../data/repositories/timetable_repository.dart';
+import '../../../data/repositories/study_session_repository.dart';
 
 class DashboardViewModel extends BaseViewModel {
-  DashboardViewModel(this._subjectRepository, this._timetableRepository);
+  DashboardViewModel(this._subjectRepository, this._timetableRepository, this._studySessionRepository);
 
   final SubjectRepository _subjectRepository;
   final TimetableRepository _timetableRepository;
+  final StudySessionRepository _studySessionRepository;
 
   String get greeting => 'Ready for a focused day?';
 
@@ -20,6 +22,9 @@ class DashboardViewModel extends BaseViewModel {
 
   Stream<List<TimetableEntry>> timetableFor(int weekday) =>
       _timetableRepository.watchForWeekday(weekday);
+
+  late final Stream<List<StudySession>> studySessions =
+      _studySessionRepository.watchAll();
 
   void selectWeekday(int weekday) {
     selectedWeekday = weekday;
@@ -92,5 +97,33 @@ class DashboardViewModel extends BaseViewModel {
 
   Future<void> deleteTimetableEntry(int entryId) async {
     await runBusyFuture(_timetableRepository.delete(entryId));
+  }
+
+  Future<void> scheduleStudySession({
+    int? subjectId,
+    required String title,
+    required DateTime plannedStart,
+    required DateTime plannedEnd,
+    String? notes,
+  }) async {
+    await runBusyFuture(_studySessionRepository.schedule(
+      subjectId: subjectId,
+      title: title,
+      plannedStart: plannedStart,
+      plannedEnd: plannedEnd,
+      notes: notes,
+    ));
+  }
+
+  Future<void> startStudySession(int sessionId) async {
+    await runBusyFuture(_studySessionRepository.start(sessionId));
+  }
+
+  Future<void> completeStudySession(int sessionId) async {
+    await runBusyFuture(_studySessionRepository.complete(sessionId));
+  }
+
+  Future<void> cancelStudySession(int sessionId) async {
+    await runBusyFuture(_studySessionRepository.cancel(sessionId));
   }
 }

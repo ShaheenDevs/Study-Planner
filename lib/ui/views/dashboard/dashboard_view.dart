@@ -6,10 +6,12 @@ import '../../../app/app.locator.dart';
 import '../../../data/local/database/local_database.dart';
 import '../../../data/repositories/subject_repository.dart';
 import '../../../data/repositories/timetable_repository.dart';
+import '../../../data/repositories/study_session_repository.dart';
 
 import '../../common/app_colors.dart';
 import '../../widgets/common/glass_surface.dart';
 import '../../widgets/timetable_section.dart';
+import '../../widgets/study_sessions_section.dart';
 import 'dashboard_viewmodel.dart';
 
 class DashboardView extends StackedView<DashboardViewModel> {
@@ -75,6 +77,8 @@ class DashboardView extends StackedView<DashboardViewModel> {
                   _SubjectsSection(viewModel: viewModel),
                   const SizedBox(height: 22),
                   TimetableSection(viewModel: viewModel),
+                  const SizedBox(height: 22),
+                  StudySessionsSection(viewModel: viewModel),
                   const SizedBox(height: 18),
                   const _FoundationNote(),
                 ],
@@ -91,6 +95,7 @@ class DashboardView extends StackedView<DashboardViewModel> {
       DashboardViewModel(
         locator<SubjectRepository>(),
         locator<TimetableRepository>(),
+        locator<StudySessionRepository>(),
       );
 }
 

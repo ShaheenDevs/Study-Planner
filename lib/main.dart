@@ -6,6 +6,7 @@ import 'app/app.router.dart';
 import 'data/local/database/local_database.dart';
 import 'data/repositories/subject_repository.dart';
 import 'data/repositories/timetable_repository.dart';
+import 'data/repositories/study_session_repository.dart';
 import 'ui/common/app_theme.dart';
 
 Future<void> main() async {
@@ -20,6 +21,9 @@ Future<void> main() async {
   );
   locator.registerLazySingleton<TimetableRepository>(
     () => TimetableRepository(locator<LocalDatabase>()),
+  );
+  locator.registerLazySingleton<StudySessionRepository>(
+    () => StudySessionRepository(locator<LocalDatabase>()),
   );
 
   runApp(const StudyPlannerApp());
