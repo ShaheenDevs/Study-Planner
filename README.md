@@ -58,7 +58,7 @@ Legend: `☒` completed and tested · `[~]` implemented, testing incomplete · `
 - [x] Subject management: offline subject list with create, edit and archive actions; repository CRUD tests and dashboard widget test passed in CI run #15.
 - [x] Weekly study timetable: weekday selector, recurring subject periods linked to subjects, create/edit/remove workflows, chronological ordering and overlap/time validation; verified by CI run #19.
 - [x] Study session scheduling and tracking: plan subject-linked or general sessions, start/complete/cancel workflows and actual-duration tracking; verified by CI run #22.
-- [ ] Assignment and task management: create, update, complete and organize work.
+- [~] Assignment and task management: offline task creation, editing, completion/reopening, deletion, due dates, subject links and low/normal/high priorities are implemented; CI verification pending.
 - [ ] Exam scheduling and countdowns.
 - [ ] Study reminders and local notifications.
 - [ ] Task priority management.
@@ -142,7 +142,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 | M4 | Subjects management | ☒ Dashboard subject list, create/edit/archive workflows and repository tests; CI run #15 passed |
 | M5 | Weekly timetable | ☒ Recurring timetable repository, weekday selector, create/edit/remove UI, sorted entries and overlap validation; CI run #19 passed |
 | M6 | Study session scheduling and tracking | ☒ Local session scheduling, lifecycle and actual-duration tracking; CI run #22 passed |
-| M7 | Tasks, assignments and priorities | [ ] |
+| M7 | Tasks, assignments and priorities | [~] Task repository and dashboard workflows implemented; CI verification pending |
 | M8 | Exams, countdowns and calendar | [ ] |
 | M9 | Notes and local reminders/notifications | [ ] |
 | M10 | Streaks, progress and daily/weekly overview | [ ] |
@@ -191,6 +191,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 | Subject management (M4) | ☒ Dashboard workflows and repository operations implemented | N/A | CI run #15: analysis succeeded; all 6 tests passed |
 | Weekly timetable (M5) | ☒ Weekly schedule UI and repository operations implemented | N/A | CI run #19: code generation, analysis and tests passed |
 | Study sessions (M6) | ☒ Session planning, lifecycle actions and duration tracking implemented | N/A | CI run #22: dependency installation, code generation, analysis and tests passed |
+| Tasks and assignments (M7) | [~] Task CRUD, due dates, subject links, completion and priorities implemented | N/A | CI verification pending |
 | Remaining core features | Pending | N/A | Not run |
 | Offline verification | Pending | N/A | Not run |
 | Premium / cloud sync | Future | Future / optional | Not run |
@@ -316,3 +317,12 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Fix commit: `aa1d2b2648bd7d828cff76233a8e66c491761f60`.
 - GitHub Actions run #22 (`46655403558`) on the fix commit passed dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos`, and the complete `flutter test` suite. All workflow steps succeeded.
 - M6 is complete. Next milestone: M7 — tasks, assignments and priorities.
+
+
+### 2026-12-01 — M7 tasks and assignments (in progress)
+
+- Reused the existing Drift tasks table (schema version 1); no migration or database version bump was needed.
+- Added TaskRepository operations for task creation, editing, completion/reopening and deletion, including title and priority validation, optional subject links, details and due dates.
+- Added a dashboard Tasks & assignments section with Open/Completed/All filters, priority and due-date indicators, subject labels, add/edit dialogs, completion checkboxes and confirmed deletion.
+- Added in-memory repository tests for create/normalization, subject deletion behavior, update, completion/reopening, deletion and validation.
+- GitHub Actions verification is pending; M7 remains open until code generation, analysis and tests pass.

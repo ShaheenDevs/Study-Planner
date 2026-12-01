@@ -5,13 +5,15 @@ import '../../../data/local/database/local_database.dart';
 import '../../../data/repositories/subject_repository.dart';
 import '../../../data/repositories/timetable_repository.dart';
 import '../../../data/repositories/study_session_repository.dart';
+import '../../../data/repositories/task_repository.dart';
 
 class DashboardViewModel extends BaseViewModel {
-  DashboardViewModel(this._subjectRepository, this._timetableRepository, this._studySessionRepository);
+  DashboardViewModel(this._subjectRepository, this._timetableRepository, this._studySessionRepository, this._taskRepository);
 
   final SubjectRepository _subjectRepository;
   final TimetableRepository _timetableRepository;
   final StudySessionRepository _studySessionRepository;
+  final TaskRepository _taskRepository;
 
   String get greeting => 'Ready for a focused day?';
 
@@ -25,6 +27,8 @@ class DashboardViewModel extends BaseViewModel {
 
   late final Stream<List<StudySession>> studySessions =
       _studySessionRepository.watchAll();
+
+  late final Stream<List<Task>> tasks = _taskRepository.watchAll();
 
   void selectWeekday(int weekday) {
     selectedWeekday = weekday;
@@ -125,5 +129,49 @@ class DashboardViewModel extends BaseViewModel {
 
   Future<void> cancelStudySession(int sessionId) async {
     await runBusyFuture(_studySessionRepository.cancel(sessionId));
+  }
+
+  Future<void> createTask({
+    int? subjectId,
+    required String title,
+    String? description,
+    DateTime? dueAt,
+    int priority = 1,
+  }) async {
+    await runBusyFuture(_taskRepository.create(
+      subjectId: subjectId,
+      title: title,
+      description: description,
+      dueAt: dueAt,
+      priority: priority,
+    ));
+  }
+
+  Future<void> updateTask({
+    required Task task,
+    int? subjectId,
+    required String title,
+    String? description,
+    DateTime? dueAt,
+    required int priority,
+  }) async {
+    await runBusyFuture(_taskRepository.update(
+      task: task,
+      subjectId: subjectId,
+      title: title,
+      description: description,
+      dueAt: dueAt,
+      priority: priority,
+    ));
+  }
+
+  Future<void> setTaskCompleted(int taskId, {required bool completed}) async {
+    await runBusyFuture(
+      _taskRepository.setCompleted(taskId, completed: completed),
+    );
+  }
+
+  Future<void> deleteTask(int taskId) async {
+    await runBusyFuture(_taskRepository.delete(taskId));
   }
 }
