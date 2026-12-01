@@ -24,7 +24,7 @@ class StudySessionRepository {
     required DateTime plannedStart,
     required DateTime plannedEnd,
     String? notes,
-  }) {
+  }) async {
     final normalizedTitle = title.trim();
     if (normalizedTitle.isEmpty || normalizedTitle.length > 160) {
       throw ArgumentError.value(title, 'title', 'Enter a title up to 160 characters.');
