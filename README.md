@@ -2,7 +2,7 @@
 
 An offline-first Flutter study planning and productivity app for Android. Study Planner helps students organize subjects, plan weekly timetables, schedule study sessions, manage assignments and exams, keep notes, and understand their study progress.
 
-> **Project status:** M2 through M10 are implemented and verified by GitHub Actions. M11 UI polish, accessibility, offline verification and Android release readiness is in progress. Local Flutter/Dart SDK is unavailable in the current execution environment, so CI is the verification environment.
+> **Project status:** M2 through M10 are implemented and verified by GitHub Actions. M11 UI polish, accessibility and Android release packaging are implemented; CI analysis, all 38 tests and the release APK build passed in run #43. M11 remains open for physical-device offline verification and owner-provided permanent application ID/signing configuration. Local Flutter/Dart SDK is unavailable in the current execution environment, so CI is the verification environment.
 
 ## Project Overview
 
@@ -146,7 +146,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 | M8 | Exams, countdowns and calendar | ☒ Exam CRUD/countdowns and date-based agenda implemented; CI run #29 passed |
 | M9 | Notes and local reminders/notifications | ☒ Note CRUD and task/exam notifications implemented; CI run #32 passed |
 | M10 | Streaks, progress and daily/weekly overview | ☒ Daily activity aggregation, current/longest streaks, today/week/lifetime metrics and seven-day dashboard chart; CI run #34 passed |
-| M11 | UI polish, accessibility, testing, offline verification and Android release readiness | [~] Responsive dashboard, accessibility/reduced-motion improvements and Android release build verification in progress |
+| M11 | UI polish, accessibility, testing, offline verification and Android release readiness | [~] UI/accessibility work and Android release APK CI build verified; physical-device offline test and owner release configuration remain |
 | Future | Optional premium capabilities and optional Node.js sync backend | [ ] |
 
 Milestones will be completed in small, verifiable increments. Before each next milestone, update this README, run relevant tests, inspect the diff, commit and push when authorized.
@@ -181,6 +181,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - [ ] Remaining feature-specific repositories and CRUD tests will be added with their feature milestones; migration upgrade paths are pending until schema changes are introduced.
 - [ ] Current SVG illustration is a lightweight layered vector with a floating/tilt animation; richer per-feature icon set remains pending.
 - [ ] Production Android signing and the permanent application ID are not configured. The current com.example.study_planner ID must be replaced with the owner's unique ID before store publication; signing credentials must remain outside Git.
+- [x] GitHub Actions run #43 (`47192136807`) passed dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos`, all 38 tests and the Android release APK build. This verifies unsigned release packaging in CI, not production signing or store readiness.
 
 ## Development Progress
 
@@ -409,3 +410,12 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Updated the Android Gradle Plugin declaration to 9.1.1; release APK verification is pending.
 - GitHub Actions run #42 (`47160810685`) passed dependency installation, Stacked generation, analysis and all 38 tests. The release APK task failed because Android resource shrinking was enabled without code shrinking.
 - Explicitly disabled release resource shrinking alongside the existing disabled minification setting; release APK verification is pending.
+
+
+### 2026-12-04 — M11 Android release APK CI verification
+
+- GitHub Actions run #43 (`47192136807`) on commit `7e76d29abd8722483a7fc2286564ee95e0b3157c` completed successfully.
+- Verified successful dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos`, all 38 tests and the Android release APK build.
+- This confirms CI can package an unsigned release APK after upgrading Android Gradle Plugin to 9.1.1 and explicitly disabling resource shrinking while minification is disabled.
+- M11 remains in progress: a physical Android device must still be tested in airplane mode, and the owner must provide a permanent unique application ID and production signing credentials (kept outside Git) before store release.
+- CI run: [GitHub Actions run #43](https://github.com/ShaheenDevs/Study-Planner/actions/runs/47192136807).
