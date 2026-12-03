@@ -2,7 +2,7 @@
 
 An offline-first Flutter study planning and productivity app for Android. Study Planner helps students organize subjects, plan weekly timetables, schedule study sessions, manage assignments and exams, keep notes, and understand their study progress.
 
-> **Project status:** M2 through M9 are implemented and verified by GitHub Actions. M10 streaks, progress and daily/weekly overview are in progress. Local Flutter/Dart SDK is unavailable in the current execution environment, so CI is the verification environment.
+> **Project status:** M2 through M10 are implemented and verified by GitHub Actions. M11 UI polish, accessibility, offline verification and Android release readiness is pending. Local Flutter/Dart SDK is unavailable in the current execution environment, so CI is the verification environment.
 
 ## Project Overview
 
@@ -61,12 +61,12 @@ Legend: `☒` completed and tested · `[~]` implemented, testing incomplete · `
 - [x] Assignment and task management: offline task creation, editing, completion/reopening, deletion, due dates, optional subject links and low/normal/high priorities; verified by CI run #25.
 - [x] Exam scheduling and countdowns: local create/edit/delete, optional subject links, date/time and countdown display; verified by CI run #29.
 - [x] Study reminders and local notifications: task/exam-linked local scheduling, notification permission handling and daily/weekly repeats; verified by CI run #32.
-- [ ] Task priority management.
+- [x] Task priority management: low/normal/high priorities are available in task creation and editing; verified by CI run #25.
 - [x] Subject-wise and general study notes: local create/edit/delete and optional subject links; verified by CI run #32.
 - [x] Calendar view: date selection and daily agenda for exams, task due dates and study sessions; verified by CI run #29.
-- [ ] Study streak tracking.
-- [ ] Study progress tracking.
-- [ ] Daily and weekly study activity overview.
+- [x] Study streak tracking: current and longest consecutive-day streaks are calculated from completed study activity; verified by CI run #34.
+- [x] Study progress tracking: today, weekly and lifetime study minutes/session totals are displayed; verified by CI run #34.
+- [x] Daily and weekly study activity overview: seven-day activity chart and daily/weekly metrics are displayed; verified by CI run #34.
 
 ### Free and Premium Scope
 
@@ -145,8 +145,8 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 | M7 | Tasks, assignments and priorities | ☒ Task repository and dashboard workflows implemented; CI run #25 passed |
 | M8 | Exams, countdowns and calendar | ☒ Exam CRUD/countdowns and date-based agenda implemented; CI run #29 passed |
 | M9 | Notes and local reminders/notifications | ☒ Note CRUD and task/exam notifications implemented; CI run #32 passed |
-| M10 | Streaks, progress and daily/weekly overview | [~] Activity aggregation, streak calculations and dashboard overview implementation in progress |
-| M11 | UI polish, accessibility, testing, offline verification and Android release readiness | [ ] |
+| M10 | Streaks, progress and daily/weekly overview | ☒ Daily activity aggregation, current/longest streaks, today/week/lifetime metrics and seven-day dashboard chart; CI run #34 passed |
+| M11 | UI polish, accessibility, testing, offline verification and Android release readiness | [ ] Next milestone |
 | Future | Optional premium capabilities and optional Node.js sync backend | [ ] |
 
 Milestones will be completed in small, verifiable increments. Before each next milestone, update this README, run relevant tests, inspect the diff, commit and push when authorized.
@@ -194,7 +194,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 | Tasks and assignments (M7) | ☒ Task CRUD, due dates, subject links, completion and priorities implemented | N/A | CI run #25: code generation, analysis and widget tests passed |
 | Exams and calendar (M8) | ☒ Exam CRUD/countdowns and date-based daily agenda implemented | N/A | CI run #29: dependency installation, code generation, analysis and widget tests passed |
 | Notes and reminders (M9) | ☒ Note CRUD, task/exam reminder scheduling and daily/weekly repeat options implemented | N/A | CI run #32: dependency installation, code generation, analysis and full test suite passed |
-| Streaks, progress and daily/weekly overview (M10) | [~] Implementation in progress | N/A | CI pending |
+| Streaks, progress and daily/weekly overview (M10) | ☒ Implemented | N/A | CI run #34: code generation, analysis and full test suite passed |
 | Offline verification | Pending | N/A | Not run |
 | Premium / cloud sync | Future | Future / optional | Not run |
 
@@ -382,9 +382,11 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - M9 is complete. Next milestone: M10 — streaks, progress and daily/weekly overview.
 
 
-### 2026-12-03 — M10 streaks and study progress (in progress)
+### 2026-12-03 — M10 streaks, progress and activity overview verified
 
-- Reusing the existing Drift StudyActivities table (schema version 1); no schema migration or database version bump is planned.
-- Recording daily completed-session totals and minutes transactionally when a study session is completed.
-- Adding current/longest streak calculations, today and week totals, lifetime totals and a seven-day activity view.
-- Adding repository tests for aggregation, streak continuity and missed-day behavior. M10 remains in progress until GitHub Actions analysis and the full test suite pass.
+- Reused the existing Drift StudyActivities table (schema version 1); no schema migration or database version bump was needed.
+- Updated study-session completion to record daily completed-session totals and minutes transactionally.
+- Added current and longest streak calculations, today/week/lifetime minutes and session totals, and a seven-day weekly activity chart on the dashboard.
+- Added repository tests for daily/weekly aggregation, streak continuity, yesterday-as-latest activity and missed-day behavior.
+- GitHub Actions run #34 (`47147000948`) on code commit `75d648540e141ee4b3eb2eac7db216a0508ca49a` passed dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos`, and the complete `flutter test` suite. All workflow steps succeeded.
+- M10 is complete. Next milestone: M11 — UI polish, accessibility, offline verification and Android release readiness.
