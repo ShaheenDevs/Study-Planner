@@ -205,6 +205,7 @@ class _DashboardHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       container: true,
+      explicitChildNodes: true,
       label: 'Study Planner home',
       child: Row(
         children: [
