@@ -2,7 +2,7 @@
 
 An offline-first Flutter study planning and productivity app for Android. Study Planner helps students organize subjects, plan weekly timetables, schedule study sessions, manage assignments and exams, keep notes, and understand their study progress.
 
-> **Project status:** M2 Flutter foundation through M8 exams, countdowns and calendar are verified by GitHub Actions. Local Flutter/Dart SDK is unavailable in the current execution environment, so CI is the verification environment.
+> **Project status:** M2 Flutter foundation through M8 exams, countdowns and calendar are verified by GitHub Actions. M9 notes and local reminders are implemented; CI verification is pending. Local Flutter/Dart SDK is unavailable in the current execution environment, so CI is the verification environment.
 
 ## Project Overview
 
@@ -60,9 +60,9 @@ Legend: `☒` completed and tested · `[~]` implemented, testing incomplete · `
 - [x] Study session scheduling and tracking: plan subject-linked or general sessions, start/complete/cancel workflows and actual-duration tracking; verified by CI run #22.
 - [x] Assignment and task management: offline task creation, editing, completion/reopening, deletion, due dates, optional subject links and low/normal/high priorities; verified by CI run #25.
 - [x] Exam scheduling and countdowns: local create/edit/delete, optional subject links, date/time and countdown display; verified by CI run #29.
-- [ ] Study reminders and local notifications.
+- [~] Study reminders and local notifications: task/exam-linked local scheduling, notification permission handling and daily/weekly repeats implemented; CI verification pending.
 - [ ] Task priority management.
-- [ ] Subject-wise and general study notes.
+- [~] Subject-wise and general study notes: local create/edit/delete and optional subject links implemented; CI verification pending.
 - [x] Calendar view: date selection and daily agenda for exams, task due dates and study sessions; verified by CI run #29.
 - [ ] Study streak tracking.
 - [ ] Study progress tracking.
@@ -144,7 +144,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 | M6 | Study session scheduling and tracking | ☒ Local session scheduling, lifecycle and actual-duration tracking; CI run #22 passed |
 | M7 | Tasks, assignments and priorities | ☒ Task repository and dashboard workflows implemented; CI run #25 passed |
 | M8 | Exams, countdowns and calendar | ☒ Exam CRUD/countdowns and date-based agenda implemented; CI run #29 passed |
-| M9 | Notes and local reminders/notifications | [ ] |
+| M9 | Notes and local reminders/notifications | [~] Note CRUD and task/exam notifications implemented; CI verification pending |
 | M10 | Streaks, progress and daily/weekly overview | [ ] |
 | M11 | UI polish, accessibility, testing, offline verification and Android release readiness | [ ] |
 | Future | Optional premium capabilities and optional Node.js sync backend | [ ] |
@@ -193,7 +193,8 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 | Study sessions (M6) | ☒ Session planning, lifecycle actions and duration tracking implemented | N/A | CI run #22: dependency installation, code generation, analysis and tests passed |
 | Tasks and assignments (M7) | ☒ Task CRUD, due dates, subject links, completion and priorities implemented | N/A | CI run #25: code generation, analysis and widget tests passed |
 | Exams and calendar (M8) | ☒ Exam CRUD/countdowns and date-based daily agenda implemented | N/A | CI run #29: dependency installation, code generation, analysis and widget tests passed |
-| Remaining core features | Pending (M9–M10) | N/A | Not run |
+| Notes and reminders (M9) | [~] Note CRUD, task/exam reminder scheduling and daily/weekly repeat options implemented | N/A | CI pending |
+| Remaining core features | Pending (M10) | N/A | Not run |
 | Offline verification | Pending | N/A | Not run |
 | Premium / cloud sync | Future | Future / optional | Not run |
 
@@ -340,6 +341,16 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Code commit: `1007a7e6dbc916d65422afa6a6ed4f6bea6225f1`.
 - GitHub Actions verification is pending; M8 remains in progress until dependency installation, code generation, analysis and tests pass.
 
+
+### 2026-12-03 — M9 notes and local reminders (in progress)
+
+- Reused the existing Drift Notes and Reminders tables (schema version 1); no database migration or version bump was needed.
+- Added NoteRepository create/update/delete and updated-time ordering, with optional subject links and title validation.
+- Added ReminderRepository for future task/exam reminders, scheduled-time ordering, one-time/daily/weekly repeat rules, target validation and reminder cleanup when a target is removed.
+- Added a local notification service using the device time zone, runtime notification permission requests and inexact scheduling to avoid requiring exact-alarm access.
+- Added dashboard note and reminder sections, note create/edit/delete, task/exam reminder scheduling and reminder deletion.
+- Added Android notification and reboot receiver declarations plus Java API desugaring configuration.
+- Added in-memory repository tests and expanded the dashboard widget test. GitHub Actions verification is pending; M9 remains in progress until analysis and all tests pass.
 
 ### 2026-12-03 — M8 exams, countdowns and study calendar verified
 

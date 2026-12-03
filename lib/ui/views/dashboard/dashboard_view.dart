@@ -9,6 +9,9 @@ import '../../../data/repositories/timetable_repository.dart';
 import '../../../data/repositories/study_session_repository.dart';
 import '../../../data/repositories/task_repository.dart';
 import '../../../data/repositories/exam_repository.dart';
+import '../../../data/repositories/note_repository.dart';
+import '../../../data/repositories/reminder_repository.dart';
+import '../../../services/local_notification_service.dart';
 
 import '../../common/app_colors.dart';
 import '../../widgets/common/glass_surface.dart';
@@ -16,6 +19,8 @@ import '../../widgets/timetable_section.dart';
 import '../../widgets/study_sessions_section.dart';
 import '../../widgets/task_management_section.dart';
 import '../../widgets/exam_calendar_sections.dart';
+import '../../widgets/notes_management_section.dart';
+import '../../widgets/reminder_management_section.dart';
 import 'dashboard_viewmodel.dart';
 
 class DashboardView extends StackedView<DashboardViewModel> {
@@ -89,6 +94,10 @@ class DashboardView extends StackedView<DashboardViewModel> {
                   ExamManagementSection(viewModel: viewModel),
                   const SizedBox(height: 22),
                   StudyCalendarSection(viewModel: viewModel),
+                  const SizedBox(height: 22),
+                  NotesManagementSection(viewModel: viewModel),
+                  const SizedBox(height: 22),
+                  ReminderManagementSection(viewModel: viewModel),
                   const SizedBox(height: 18),
                   const _FoundationNote(),
                 ],
@@ -108,6 +117,9 @@ class DashboardView extends StackedView<DashboardViewModel> {
         locator<StudySessionRepository>(),
         locator<TaskRepository>(),
         locator<ExamRepository>(),
+        locator<NoteRepository>(),
+        locator<ReminderRepository>(),
+        locator<LocalNotificationService>(),
       );
 }
 

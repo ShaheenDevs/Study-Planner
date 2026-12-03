@@ -11,6 +11,9 @@ dependencies:
     sdk: flutter
   drift: ^2.28.1
   flutter_svg: ^2.0.17
+  flutter_local_notifications: ^22.3.0
+  local_timezone: ^1.0.0
+  timezone: ^0.11.1
   path: ^1.9.1
   path_provider: ^2.1.5
   sqlite3_flutter_libs: ^0.5.29

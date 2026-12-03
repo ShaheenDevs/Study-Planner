@@ -8,6 +8,9 @@ import 'package:study_planner/data/repositories/timetable_repository.dart';
 import 'package:study_planner/data/repositories/study_session_repository.dart';
 import 'package:study_planner/data/repositories/task_repository.dart';
 import 'package:study_planner/data/repositories/exam_repository.dart';
+import 'package:study_planner/data/repositories/note_repository.dart';
+import 'package:study_planner/data/repositories/reminder_repository.dart';
+import 'package:study_planner/services/local_notification_service.dart';
 import 'package:study_planner/main.dart';
 
 void main() {
@@ -31,6 +34,15 @@ void main() {
     );
     locator.registerLazySingleton<ExamRepository>(
       () => ExamRepository(locator<LocalDatabase>()),
+    );
+    locator.registerLazySingleton<NoteRepository>(
+      () => NoteRepository(locator<LocalDatabase>()),
+    );
+    locator.registerLazySingleton<ReminderRepository>(
+      () => ReminderRepository(locator<LocalDatabase>()),
+    );
+    locator.registerLazySingleton<LocalNotificationService>(
+      () => LocalNotificationService(),
     );
   });
 
@@ -58,6 +70,10 @@ void main() {
     expect(find.text('Exams & countdowns'), findsOneWidget);
     expect(find.text('Add exam'), findsOneWidget);
     expect(find.text('Study calendar'), findsOneWidget);
+    expect(find.text('Notes'), findsOneWidget);
+    expect(find.text('Add note'), findsOneWidget);
+    expect(find.text('Reminders'), findsOneWidget);
+    expect(find.text('Add reminder'), findsOneWidget);
 
     // Dispose the dashboard's repeating illustration animation before teardown.
     await tester.pumpWidget(const SizedBox.shrink());

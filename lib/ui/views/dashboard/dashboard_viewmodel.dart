@@ -7,15 +7,21 @@ import '../../../data/repositories/timetable_repository.dart';
 import '../../../data/repositories/study_session_repository.dart';
 import '../../../data/repositories/task_repository.dart';
 import '../../../data/repositories/exam_repository.dart';
+import '../../../data/repositories/note_repository.dart';
+import '../../../data/repositories/reminder_repository.dart';
+import '../../../services/local_notification_service.dart';
 
 class DashboardViewModel extends BaseViewModel {
-  DashboardViewModel(this._subjectRepository, this._timetableRepository, this._studySessionRepository, this._taskRepository, this._examRepository);
+  DashboardViewModel(this._subjectRepository, this._timetableRepository, this._studySessionRepository, this._taskRepository, this._examRepository, this._noteRepository, this._reminderRepository, this._notificationService);
 
   final SubjectRepository _subjectRepository;
   final TimetableRepository _timetableRepository;
   final StudySessionRepository _studySessionRepository;
   final TaskRepository _taskRepository;
   final ExamRepository _examRepository;
+  final NoteRepository _noteRepository;
+  final ReminderRepository _reminderRepository;
+  final LocalNotificationService _notificationService;
 
   String get greeting => 'Ready for a focused day?';
 
@@ -33,6 +39,10 @@ class DashboardViewModel extends BaseViewModel {
   late final Stream<List<Task>> tasks = _taskRepository.watchAll();
 
   late final Stream<List<Exam>> exams = _examRepository.watchAll();
+
+  late final Stream<List<Note>> notes = _noteRepository.watchAll();
+
+  late final Stream<List<Reminder>> reminders = _reminderRepository.watchAll();
 
   void selectWeekday(int weekday) {
     selectedWeekday = weekday;
@@ -176,6 +186,7 @@ class DashboardViewModel extends BaseViewModel {
   }
 
   Future<void> deleteTask(int taskId) async {
+    await runBusyFuture(_removeTargetReminders('task', taskId));
     await runBusyFuture(_taskRepository.delete(taskId));
   }
 
@@ -210,6 +221,81 @@ class DashboardViewModel extends BaseViewModel {
   }
 
   Future<void> deleteExam(int examId) async {
+    await runBusyFuture(_removeTargetReminders('exam', examId));
     await runBusyFuture(_examRepository.delete(examId));
+  }
+
+  Future<void> createNote({
+    int? subjectId,
+    required String title,
+    required String content,
+  }) async {
+    await runBusyFuture(_noteRepository.create(
+      subjectId: subjectId,
+      title: title,
+      content: content,
+    ));
+  }
+
+  Future<void> updateNote({
+    required Note note,
+    int? subjectId,
+    required String title,
+    required String content,
+  }) async {
+    await runBusyFuture(_noteRepository.update(
+      note: note,
+      subjectId: subjectId,
+      title: title,
+      content: content,
+    ));
+  }
+
+  Future<void> deleteNote(int noteId) async {
+    await runBusyFuture(_noteRepository.delete(noteId));
+  }
+
+  Future<void> createReminder({
+    required String targetType,
+    required int targetId,
+    int? subjectId,
+    required String targetTitle,
+    required DateTime scheduledAt,
+    String repeatRule = 'none',
+  }) async {
+    final reminderId = await runBusyFuture(_reminderRepository.create(
+      targetType: targetType,
+      targetId: targetId,
+      subjectId: subjectId,
+      scheduledAt: scheduledAt,
+      repeatRule: repeatRule,
+    ));
+    try {
+      await runBusyFuture(_notificationService.schedule(
+        id: reminderId,
+        targetTitle: targetTitle,
+        scheduledAt: scheduledAt,
+        repeatRule: repeatRule == 'none' ? null : repeatRule,
+      ));
+    } catch (_) {
+      await _reminderRepository.delete(reminderId);
+      rethrow;
+    }
+  }
+
+  Future<void> deleteReminder(int reminderId) async {
+    await runBusyFuture(_notificationService.cancel(reminderId));
+    await runBusyFuture(_reminderRepository.delete(reminderId));
+  }
+
+  Future<void> _removeTargetReminders(String targetType, int targetId) async {
+    final matching = (await _reminderRepository.watchAll().first)
+        .where((reminder) =>
+            reminder.targetType == targetType && reminder.targetId == targetId)
+        .toList();
+    for (final reminder in matching) {
+      await _notificationService.cancel(reminder.id);
+    }
+    await _reminderRepository.deleteForTarget(targetType, targetId);
   }
 }
