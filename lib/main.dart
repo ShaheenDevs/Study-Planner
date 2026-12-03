@@ -30,6 +30,9 @@ Future<void> main() async {
   locator.registerLazySingleton<TaskRepository>(
     () => TaskRepository(locator<LocalDatabase>()),
   );
+  locator.registerLazySingleton<ExamRepository>(
+    () => ExamRepository(locator<LocalDatabase>()),
+  );
 
   runApp(const StudyPlannerApp());
 }

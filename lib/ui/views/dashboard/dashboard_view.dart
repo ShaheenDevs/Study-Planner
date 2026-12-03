@@ -107,6 +107,7 @@ class DashboardView extends StackedView<DashboardViewModel> {
         locator<TimetableRepository>(),
         locator<StudySessionRepository>(),
         locator<TaskRepository>(),
+        locator<ExamRepository>(),
       );
 }
 

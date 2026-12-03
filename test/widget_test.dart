@@ -29,6 +29,9 @@ void main() {
     locator.registerLazySingleton<TaskRepository>(
       () => TaskRepository(locator<LocalDatabase>()),
     );
+    locator.registerLazySingleton<ExamRepository>(
+      () => ExamRepository(locator<LocalDatabase>()),
+    );
   });
 
   tearDownAll(() async {

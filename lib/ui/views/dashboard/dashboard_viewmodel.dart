@@ -178,4 +178,38 @@ class DashboardViewModel extends BaseViewModel {
   Future<void> deleteTask(int taskId) async {
     await runBusyFuture(_taskRepository.delete(taskId));
   }
+
+  Future<void> createExam({
+    int? subjectId,
+    required String title,
+    required DateTime examAt,
+    String? details,
+  }) async {
+    await runBusyFuture(_examRepository.create(
+      subjectId: subjectId,
+      title: title,
+      examAt: examAt,
+      details: details,
+    ));
+  }
+
+  Future<void> updateExam({
+    required Exam exam,
+    int? subjectId,
+    required String title,
+    required DateTime examAt,
+    String? details,
+  }) async {
+    await runBusyFuture(_examRepository.update(
+      exam: exam,
+      subjectId: subjectId,
+      title: title,
+      examAt: examAt,
+      details: details,
+    ));
+  }
+
+  Future<void> deleteExam(int examId) async {
+    await runBusyFuture(_examRepository.delete(examId));
+  }
 }
