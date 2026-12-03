@@ -92,12 +92,15 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
     final semantics = tester.ensureSemantics();
-    addTearDown(semantics.dispose);
-    await tester.pumpWidget(const StudyPlannerApp());
-    await tester.pump();
-    expect(find.text('Study Planner'), findsOneWidget);
-    expect(find.bySemanticsLabel('Works offline'), findsOneWidget);
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump(const Duration(milliseconds: 1));
+    try {
+      await tester.pumpWidget(const StudyPlannerApp());
+      await tester.pump();
+      expect(find.text('Study Planner'), findsOneWidget);
+      expect(find.bySemanticsLabel('Works offline'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(milliseconds: 1));
+    } finally {
+      semantics.dispose();
+    }
   });
 }
