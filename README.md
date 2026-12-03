@@ -407,3 +407,5 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Reworked the narrow-screen test to assert the `Semantics` widget's accessible label directly, avoiding a manually retained semantics handle while still checking the offline status label.
 - GitHub Actions run #41 (`47158506556`) passed dependency installation, Stacked generation, analysis and all 38 tests. Android release packaging then failed because Android Gradle Plugin 9.1.0 was below Flutter 3.50.1's minimum supported 9.1.1.
 - Updated the Android Gradle Plugin declaration to 9.1.1; release APK verification is pending.
+- GitHub Actions run #42 (`47160810685`) passed dependency installation, Stacked generation, analysis and all 38 tests. The release APK task failed because Android resource shrinking was enabled without code shrinking.
+- Explicitly disabled release resource shrinking alongside the existing disabled minification setting; release APK verification is pending.
