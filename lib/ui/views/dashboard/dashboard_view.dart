@@ -227,6 +227,7 @@ class _DashboardHeader extends StatelessWidget {
           ),
           Semantics(
             container: true,
+            excludeSemantics: true,
             label: 'Works offline',
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
