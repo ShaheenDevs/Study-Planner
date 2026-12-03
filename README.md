@@ -2,7 +2,7 @@
 
 An offline-first Flutter study planning and productivity app for Android. Study Planner helps students organize subjects, plan weekly timetables, schedule study sessions, manage assignments and exams, keep notes, and understand their study progress.
 
-> **Project status:** M2 Flutter foundation through M7 tasks and assignments are verified by GitHub Actions. M8 exam management and the study calendar are implemented; CI verification is pending. Local Flutter/Dart SDK is unavailable in the current execution environment, so CI is the verification environment.
+> **Project status:** M2 Flutter foundation through M8 exams, countdowns and calendar are verified by GitHub Actions. Local Flutter/Dart SDK is unavailable in the current execution environment, so CI is the verification environment.
 
 ## Project Overview
 
@@ -59,11 +59,11 @@ Legend: `☒` completed and tested · `[~]` implemented, testing incomplete · `
 - [x] Weekly study timetable: weekday selector, recurring subject periods linked to subjects, create/edit/remove workflows, chronological ordering and overlap/time validation; verified by CI run #19.
 - [x] Study session scheduling and tracking: plan subject-linked or general sessions, start/complete/cancel workflows and actual-duration tracking; verified by CI run #22.
 - [x] Assignment and task management: offline task creation, editing, completion/reopening, deletion, due dates, optional subject links and low/normal/high priorities; verified by CI run #25.
-- [~] Exam scheduling and countdowns: local create/edit/delete, optional subject links, date/time and countdown display implemented; CI verification pending.
+- [x] Exam scheduling and countdowns: local create/edit/delete, optional subject links, date/time and countdown display; verified by CI run #29.
 - [ ] Study reminders and local notifications.
 - [ ] Task priority management.
 - [ ] Subject-wise and general study notes.
-- [~] Calendar view: date selection and daily agenda for exams, task due dates and study sessions implemented; CI verification pending.
+- [x] Calendar view: date selection and daily agenda for exams, task due dates and study sessions; verified by CI run #29.
 - [ ] Study streak tracking.
 - [ ] Study progress tracking.
 - [ ] Daily and weekly study activity overview.
@@ -143,7 +143,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 | M5 | Weekly timetable | ☒ Recurring timetable repository, weekday selector, create/edit/remove UI, sorted entries and overlap validation; CI run #19 passed |
 | M6 | Study session scheduling and tracking | ☒ Local session scheduling, lifecycle and actual-duration tracking; CI run #22 passed |
 | M7 | Tasks, assignments and priorities | ☒ Task repository and dashboard workflows implemented; CI run #25 passed |
-| M8 | Exams, countdowns and calendar | [~] Exam CRUD/countdowns and date-based agenda implemented; CI verification pending |
+| M8 | Exams, countdowns and calendar | ☒ Exam CRUD/countdowns and date-based agenda implemented; CI run #29 passed |
 | M9 | Notes and local reminders/notifications | [ ] |
 | M10 | Streaks, progress and daily/weekly overview | [ ] |
 | M11 | UI polish, accessibility, testing, offline verification and Android release readiness | [ ] |
@@ -192,7 +192,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 | Weekly timetable (M5) | ☒ Weekly schedule UI and repository operations implemented | N/A | CI run #19: code generation, analysis and tests passed |
 | Study sessions (M6) | ☒ Session planning, lifecycle actions and duration tracking implemented | N/A | CI run #22: dependency installation, code generation, analysis and tests passed |
 | Tasks and assignments (M7) | ☒ Task CRUD, due dates, subject links, completion and priorities implemented | N/A | CI run #25: code generation, analysis and widget tests passed |
-| Exams and calendar (M8) | [~] Exam CRUD/countdowns and date-based daily agenda implemented | N/A | CI pending |
+| Exams and calendar (M8) | ☒ Exam CRUD/countdowns and date-based daily agenda implemented | N/A | CI run #29: dependency installation, code generation, analysis and widget tests passed |
 | Remaining core features | Pending (M9–M10) | N/A | Not run |
 | Offline verification | Pending | N/A | Not run |
 | Premium / cloud sync | Future | Future / optional | Not run |
@@ -339,3 +339,15 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Added in-memory repository tests for creation/normalization, chronological ordering, update/delete, subject deletion behavior and invalid titles; extended the dashboard widget test for both new sections.
 - Code commit: `1007a7e6dbc916d65422afa6a6ed4f6bea6225f1`.
 - GitHub Actions verification is pending; M8 remains in progress until dependency installation, code generation, analysis and tests pass.
+
+
+### 2026-12-03 — M8 exams, countdowns and study calendar verified
+
+- Reused the existing Drift exams table (schema version 1); no migration or database version bump was required.
+- Added ExamRepository create, edit, chronological streaming and delete operations, with title validation, optional subject links and normalized details.
+- Added dashboard exam management with date/time, subject labels, countdown states, add/edit and confirmed deletion.
+- Added a date-based study calendar agenda combining exams, task due dates and planned study sessions.
+- Corrected the initial CI wiring failure by adding exam CRUD operations to DashboardViewModel and registering ExamRepository in app startup and widget-test setup.
+- Fix commit: `33723f9871815492c081eb76fef34c070178c895`.
+- GitHub Actions run #29 (`47112818628`) on the fix commit passed dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos`, and the complete widget/test suite. All workflow steps succeeded.
+- M8 is complete. Next milestone: M9 — notes and local reminders/notifications.
