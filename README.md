@@ -362,3 +362,10 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Fix commit: `33723f9871815492c081eb76fef34c070178c895`.
 - GitHub Actions run #29 (`47112818628`) on the fix commit passed dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos`, and the complete widget/test suite. All workflow steps succeeded.
 - M8 is complete. Next milestone: M9 — notes and local reminders/notifications.
+
+
+### 2026-12-03 — M9 CI analysis correction (in progress)
+
+- GitHub Actions run #31 (`47128302574`) installed dependencies and regenerated Stacked files successfully, then failed at Flutter analysis before tests could run.
+- The analyzer identified breaking API changes in `flutter_local_notifications` 22: initialization, scheduling and cancellation now require named arguments.
+- Updated the local notification service to use the v22 named-parameter API. M9 remains in progress until the follow-up CI run passes analysis and the full test suite.
