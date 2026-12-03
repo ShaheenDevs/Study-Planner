@@ -11,6 +11,7 @@ import 'data/repositories/task_repository.dart';
 import 'data/repositories/exam_repository.dart';
 import 'data/repositories/note_repository.dart';
 import 'data/repositories/reminder_repository.dart';
+import 'data/repositories/study_progress_repository.dart';
 import 'services/local_notification_service.dart';
 import 'ui/common/app_theme.dart';
 
@@ -41,6 +42,9 @@ Future<void> main() async {
   );
   locator.registerLazySingleton<ReminderRepository>(
     () => ReminderRepository(locator<LocalDatabase>()),
+  );
+  locator.registerLazySingleton<StudyProgressRepository>(
+    () => StudyProgressRepository(locator<LocalDatabase>()),
   );
   locator.registerLazySingleton<LocalNotificationService>(
     () => LocalNotificationService(),

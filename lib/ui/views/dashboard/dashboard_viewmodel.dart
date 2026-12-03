@@ -9,10 +9,11 @@ import '../../../data/repositories/task_repository.dart';
 import '../../../data/repositories/exam_repository.dart';
 import '../../../data/repositories/note_repository.dart';
 import '../../../data/repositories/reminder_repository.dart';
+import '../../../data/repositories/study_progress_repository.dart';
 import '../../../services/local_notification_service.dart';
 
 class DashboardViewModel extends BaseViewModel {
-  DashboardViewModel(this._subjectRepository, this._timetableRepository, this._studySessionRepository, this._taskRepository, this._examRepository, this._noteRepository, this._reminderRepository, this._notificationService);
+  DashboardViewModel(this._subjectRepository, this._timetableRepository, this._studySessionRepository, this._taskRepository, this._examRepository, this._noteRepository, this._reminderRepository, this._notificationService, this._studyProgressRepository);
 
   final SubjectRepository _subjectRepository;
   final TimetableRepository _timetableRepository;
@@ -22,6 +23,7 @@ class DashboardViewModel extends BaseViewModel {
   final NoteRepository _noteRepository;
   final ReminderRepository _reminderRepository;
   final LocalNotificationService _notificationService;
+  final StudyProgressRepository _studyProgressRepository;
 
   String get greeting => 'Ready for a focused day?';
 
@@ -43,6 +45,9 @@ class DashboardViewModel extends BaseViewModel {
   late final Stream<List<Note>> notes = _noteRepository.watchAll();
 
   late final Stream<List<Reminder>> reminders = _reminderRepository.watchAll();
+
+  late final Stream<StudyProgressSnapshot> studyProgress =
+      _studyProgressRepository.watchProgress();
 
   void selectWeekday(int weekday) {
     selectedWeekday = weekday;

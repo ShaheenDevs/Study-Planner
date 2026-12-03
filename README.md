@@ -2,7 +2,7 @@
 
 An offline-first Flutter study planning and productivity app for Android. Study Planner helps students organize subjects, plan weekly timetables, schedule study sessions, manage assignments and exams, keep notes, and understand their study progress.
 
-> **Project status:** M2 through M9 are implemented and verified by GitHub Actions. M10 streaks, progress and daily/weekly overview are pending. Local Flutter/Dart SDK is unavailable in the current execution environment, so CI is the verification environment.
+> **Project status:** M2 through M9 are implemented and verified by GitHub Actions. M10 streaks, progress and daily/weekly overview are in progress. Local Flutter/Dart SDK is unavailable in the current execution environment, so CI is the verification environment.
 
 ## Project Overview
 
@@ -145,7 +145,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 | M7 | Tasks, assignments and priorities | ☒ Task repository and dashboard workflows implemented; CI run #25 passed |
 | M8 | Exams, countdowns and calendar | ☒ Exam CRUD/countdowns and date-based agenda implemented; CI run #29 passed |
 | M9 | Notes and local reminders/notifications | ☒ Note CRUD and task/exam notifications implemented; CI run #32 passed |
-| M10 | Streaks, progress and daily/weekly overview | [ ] |
+| M10 | Streaks, progress and daily/weekly overview | [~] Activity aggregation, streak calculations and dashboard overview implementation in progress |
 | M11 | UI polish, accessibility, testing, offline verification and Android release readiness | [ ] |
 | Future | Optional premium capabilities and optional Node.js sync backend | [ ] |
 
@@ -194,7 +194,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 | Tasks and assignments (M7) | ☒ Task CRUD, due dates, subject links, completion and priorities implemented | N/A | CI run #25: code generation, analysis and widget tests passed |
 | Exams and calendar (M8) | ☒ Exam CRUD/countdowns and date-based daily agenda implemented | N/A | CI run #29: dependency installation, code generation, analysis and widget tests passed |
 | Notes and reminders (M9) | ☒ Note CRUD, task/exam reminder scheduling and daily/weekly repeat options implemented | N/A | CI run #32: dependency installation, code generation, analysis and full test suite passed |
-| Remaining core features | Pending (M10) | N/A | Not run |
+| Streaks, progress and daily/weekly overview (M10) | [~] Implementation in progress | N/A | CI pending |
 | Offline verification | Pending | N/A | Not run |
 | Premium / cloud sync | Future | Future / optional | Not run |
 
@@ -380,3 +380,11 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Fix commit: `3c335d1204ad4da29fb651a35fc55b3d4ed1986e`.
 - GitHub Actions run #32 (`47133321897`) on the fix commit passed Flutter setup, dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos` and the complete `flutter test` suite. All workflow steps succeeded.
 - M9 is complete. Next milestone: M10 — streaks, progress and daily/weekly overview.
+
+
+### 2026-12-03 — M10 streaks and study progress (in progress)
+
+- Reusing the existing Drift StudyActivities table (schema version 1); no schema migration or database version bump is planned.
+- Recording daily completed-session totals and minutes transactionally when a study session is completed.
+- Adding current/longest streak calculations, today and week totals, lifetime totals and a seven-day activity view.
+- Adding repository tests for aggregation, streak continuity and missed-day behavior. M10 remains in progress until GitHub Actions analysis and the full test suite pass.

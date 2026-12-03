@@ -69,15 +69,46 @@ class StudySessionRepository {
       throw ArgumentError('Completion time cannot be before the actual start.');
     }
     final duration = actualEnd.difference(session.actualStart!).inMinutes;
-    await (_database.update(_database.studySessions)
-          ..where((row) => row.id.equals(sessionId)))
-        .write(
-      StudySessionsCompanion(
-        actualEnd: Value(actualEnd),
-        durationMinutes: Value(duration),
-        status: const Value(completed),
-      ),
-    );
+    await _database.transaction(() async {
+      await (_database.update(_database.studySessions)
+            ..where((row) => row.id.equals(sessionId)))
+          .write(
+        StudySessionsCompanion(
+          actualEnd: Value(actualEnd),
+          durationMinutes: Value(duration),
+          status: const Value(completed),
+        ),
+      );
+
+      final activityDate = DateTime(
+        actualEnd.year,
+        actualEnd.month,
+        actualEnd.day,
+      );
+      final existingActivity = await (_database.select(_database.studyActivities)
+            ..where((activity) => activity.activityDate.equals(activityDate)))
+          .getSingleOrNull();
+      if (existingActivity == null) {
+        await _database.into(_database.studyActivities).insert(
+              StudyActivitiesCompanion.insert(
+                activityDate: activityDate,
+                totalMinutes: Value(duration),
+                completedSessions: const Value(1),
+                streakEligible: const Value(true),
+              ),
+            );
+      } else {
+        await (_database.update(_database.studyActivities)
+              ..where((activity) => activity.id.equals(existingActivity.id)))
+            .write(
+          StudyActivitiesCompanion(
+            totalMinutes: Value(existingActivity.totalMinutes + duration),
+            completedSessions: Value(existingActivity.completedSessions + 1),
+            streakEligible: const Value(true),
+          ),
+        );
+      }
+    });
     return duration;
   }
 
