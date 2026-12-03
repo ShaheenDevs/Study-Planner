@@ -181,7 +181,9 @@ class _WeeklyActivityChart extends StatelessWidget {
                       style: const TextStyle(color: kcMuted, fontSize: 9),
                     ),
                     const SizedBox(height: 5),
-                    Container(
+                    Semantics(
+                      label: '${labels[index]}: ${days[index].totalMinutes} minutes',
+                      child: Container(
                       height: maxMinutes == 0
                           ? 6
                           : (days[index].totalMinutes / maxMinutes * 54)
@@ -193,6 +195,7 @@ class _WeeklyActivityChart extends StatelessWidget {
                             : kcPrimary,
                         borderRadius: BorderRadius.circular(8),
                       ),
+                    ),
                     ),
                     const SizedBox(height: 7),
                     Text(

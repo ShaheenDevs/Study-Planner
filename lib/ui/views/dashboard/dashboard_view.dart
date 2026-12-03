@@ -39,9 +39,19 @@ class DashboardView extends StackedView<DashboardViewModel> {
         children: [
           const _PastelBackdrop(),
           SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(22, 18, 22, 32),
-              child: Column(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final horizontalPadding = constraints.maxWidth >= 900
+                    ? 36.0
+                    : constraints.maxWidth >= 600
+                        ? 28.0
+                        : 18.0;
+                return SingleChildScrollView(
+                  padding: EdgeInsets.fromLTRB(horizontalPadding, 18, horizontalPadding, 32),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 980),
+                      child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const _DashboardHeader(),
@@ -105,7 +115,11 @@ class DashboardView extends StackedView<DashboardViewModel> {
                   const SizedBox(height: 18),
                   const _FoundationNote(),
                 ],
-              ),
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
           ),
         ],
@@ -189,40 +203,45 @@ class _DashboardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.75),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.white),
+    return Semantics(
+      container: true,
+      label: 'Study Planner home',
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.82),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.white),
+            ),
+            child: const Icon(Icons.auto_stories_rounded, color: kcPrimaryDark, semanticLabel: 'Study Planner'),
           ),
-          child: const Icon(Icons.menu_rounded, color: kcInk),
-        ),
-        const Spacer(),
-        const Text(
-          'STUDY SPACE',
-          style: TextStyle(
-            color: kcInk,
-            fontSize: 12,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 1.7,
+          const SizedBox(width: 12),
+          const Expanded(
+            child: Text('STUDY PLANNER', style: TextStyle(
+              color: kcInk, fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1.5,
+            )),
           ),
-        ),
-        const Spacer(),
-        Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.75),
-            shape: BoxShape.circle,
-            border: Border.all(color: Colors.white),
+          Semantics(
+            label: 'Works offline',
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.82),
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: Colors.white),
+              ),
+              child: const Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(Icons.cloud_done_rounded, color: kcPrimaryDark, size: 17),
+                SizedBox(width: 6),
+                Text('OFFLINE', style: TextStyle(color: kcInk, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 0.7)),
+              ]),
+            ),
           ),
-          child: const Icon(Icons.person_outline_rounded, color: kcInk),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -239,7 +258,17 @@ class _WelcomeCardState extends State<_WelcomeCard>
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(seconds: 4),
-  )..repeat(reverse: true);
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.of(context).disableAnimations) {
+      _controller..stop()..value = 0;
+    } else if (!_controller.isAnimating) {
+      _controller.repeat(reverse: true);
+    }
+  }
 
   @override
   void dispose() {

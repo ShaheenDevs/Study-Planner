@@ -2,7 +2,7 @@
 
 An offline-first Flutter study planning and productivity app for Android. Study Planner helps students organize subjects, plan weekly timetables, schedule study sessions, manage assignments and exams, keep notes, and understand their study progress.
 
-> **Project status:** M2 through M10 are implemented and verified by GitHub Actions. M11 UI polish, accessibility, offline verification and Android release readiness is pending. Local Flutter/Dart SDK is unavailable in the current execution environment, so CI is the verification environment.
+> **Project status:** M2 through M10 are implemented and verified by GitHub Actions. M11 UI polish, accessibility, offline verification and Android release readiness is in progress. Local Flutter/Dart SDK is unavailable in the current execution environment, so CI is the verification environment.
 
 ## Project Overview
 
@@ -146,7 +146,7 @@ The final Drift schema, constraints, indexes, foreign keys and migration strateg
 | M8 | Exams, countdowns and calendar | ☒ Exam CRUD/countdowns and date-based agenda implemented; CI run #29 passed |
 | M9 | Notes and local reminders/notifications | ☒ Note CRUD and task/exam notifications implemented; CI run #32 passed |
 | M10 | Streaks, progress and daily/weekly overview | ☒ Daily activity aggregation, current/longest streaks, today/week/lifetime metrics and seven-day dashboard chart; CI run #34 passed |
-| M11 | UI polish, accessibility, testing, offline verification and Android release readiness | [ ] Next milestone |
+| M11 | UI polish, accessibility, testing, offline verification and Android release readiness | [~] Responsive dashboard, accessibility/reduced-motion improvements and Android release build verification in progress |
 | Future | Optional premium capabilities and optional Node.js sync backend | [ ] |
 
 Milestones will be completed in small, verifiable increments. Before each next milestone, update this README, run relevant tests, inspect the diff, commit and push when authorized.
@@ -180,6 +180,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - [x] Subject management: create, update, archive and permanent-delete repository behavior is covered by in-memory tests; dashboard startup is covered by a widget test. GitHub Actions run #15 passed all six tests.
 - [ ] Remaining feature-specific repositories and CRUD tests will be added with their feature milestones; migration upgrade paths are pending until schema changes are introduced.
 - [ ] Current SVG illustration is a lightweight layered vector with a floating/tilt animation; richer per-feature icon set remains pending.
+- [ ] Production Android signing and the permanent application ID are not configured. The current com.example.study_planner ID must be replaced with the owner's unique ID before store publication; signing credentials must remain outside Git.
 
 ## Development Progress
 
@@ -195,7 +196,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 | Exams and calendar (M8) | ☒ Exam CRUD/countdowns and date-based daily agenda implemented | N/A | CI run #29: dependency installation, code generation, analysis and widget tests passed |
 | Notes and reminders (M9) | ☒ Note CRUD, task/exam reminder scheduling and daily/weekly repeat options implemented | N/A | CI run #32: dependency installation, code generation, analysis and full test suite passed |
 | Streaks, progress and daily/weekly overview (M10) | ☒ Implemented | N/A | CI run #34: code generation, analysis and full test suite passed |
-| Offline verification | Pending | N/A | Not run |
+| Offline verification | [~] Automated repository tests pass; physical-device airplane-mode verification pending | N/A | Device test pending |
 | Premium / cloud sync | Future | Future / optional | Not run |
 
 ## Development History
@@ -390,3 +391,15 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Added repository tests for daily/weekly aggregation, streak continuity, yesterday-as-latest activity and missed-day behavior.
 - GitHub Actions run #34 (`47147000948`) on code commit `75d648540e141ee4b3eb2eac7db216a0508ca49a` passed dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos`, and the complete `flutter test` suite. All workflow steps succeeded.
 - M10 is complete. Next milestone: M11 — UI polish, accessibility, offline verification and Android release readiness.
+
+
+### 2026-12-03 — M11 UI, accessibility and Android release readiness (in progress)
+
+- Reworked the dashboard content container for narrow, tablet and desktop widths with a centered maximum content width.
+- Replaced non-functional menu/profile decoration with clear app branding and an accessible offline status indicator.
+- Improved shared text/button/input styling and increased contrast for muted and primary text.
+- Updated the welcome illustration animation to stop when the operating system requests reduced motion.
+- Added semantic labels for weekly activity bars and a narrow-screen dashboard accessibility smoke test.
+- Added Android release-signing configuration that reads local, ignored android/key.properties; production credentials are not stored in the repository.
+- Added an unsigned release APK build to CI for Android packaging verification. Production signing and store-specific application ID remain owner configuration items.
+- M11 remains in progress until CI, release packaging, offline verification and accessibility checks are complete.
