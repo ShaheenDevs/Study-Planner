@@ -7,6 +7,7 @@ import 'package:study_planner/data/repositories/subject_repository.dart';
 import 'package:study_planner/data/repositories/timetable_repository.dart';
 import 'package:study_planner/data/repositories/study_session_repository.dart';
 import 'package:study_planner/data/repositories/task_repository.dart';
+import 'package:study_planner/data/repositories/exam_repository.dart';
 import 'package:study_planner/main.dart';
 
 void main() {
@@ -51,6 +52,9 @@ void main() {
     expect(find.text('Plan session'), findsOneWidget);
     expect(find.text('Tasks & assignments'), findsOneWidget);
     expect(find.text('Add task'), findsOneWidget);
+    expect(find.text('Exams & countdowns'), findsOneWidget);
+    expect(find.text('Add exam'), findsOneWidget);
+    expect(find.text('Study calendar'), findsOneWidget);
 
     // Dispose the dashboard's repeating illustration animation before teardown.
     await tester.pumpWidget(const SizedBox.shrink());

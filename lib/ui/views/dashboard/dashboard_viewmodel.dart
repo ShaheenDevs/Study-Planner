@@ -6,14 +6,16 @@ import '../../../data/repositories/subject_repository.dart';
 import '../../../data/repositories/timetable_repository.dart';
 import '../../../data/repositories/study_session_repository.dart';
 import '../../../data/repositories/task_repository.dart';
+import '../../../data/repositories/exam_repository.dart';
 
 class DashboardViewModel extends BaseViewModel {
-  DashboardViewModel(this._subjectRepository, this._timetableRepository, this._studySessionRepository, this._taskRepository);
+  DashboardViewModel(this._subjectRepository, this._timetableRepository, this._studySessionRepository, this._taskRepository, this._examRepository);
 
   final SubjectRepository _subjectRepository;
   final TimetableRepository _timetableRepository;
   final StudySessionRepository _studySessionRepository;
   final TaskRepository _taskRepository;
+  final ExamRepository _examRepository;
 
   String get greeting => 'Ready for a focused day?';
 
@@ -29,6 +31,8 @@ class DashboardViewModel extends BaseViewModel {
       _studySessionRepository.watchAll();
 
   late final Stream<List<Task>> tasks = _taskRepository.watchAll();
+
+  late final Stream<List<Exam>> exams = _examRepository.watchAll();
 
   void selectWeekday(int weekday) {
     selectedWeekday = weekday;
