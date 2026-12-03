@@ -403,3 +403,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - Added Android release-signing configuration that reads local, ignored android/key.properties; production credentials are not stored in the repository.
 - Added an unsigned release APK build to CI for Android packaging verification. Production signing and store-specific application ID remain owner configuration items.
 - M11 remains in progress until CI, release packaging, offline verification and accessibility checks are complete.
+- GitHub Actions run #40 (`47153874490`) passed dependency installation, Stacked code generation and analysis; 37 tests passed and the narrow-screen accessibility widget test failed at teardown because a SemanticsHandle remained active. The Android release APK step was skipped.
+- Reworked the narrow-screen test to assert the `Semantics` widget's accessible label directly, avoiding a manually retained semantics handle while still checking the offline status label.
+- GitHub Actions run #41 (`47158506556`) passed dependency installation, Stacked generation, analysis and all 38 tests. Android release packaging then failed because Android Gradle Plugin 9.1.0 was below Flutter 3.50.1's minimum supported 9.1.1.
+- Updated the Android Gradle Plugin declaration to 9.1.1; release APK verification is pending.
