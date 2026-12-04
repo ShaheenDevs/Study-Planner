@@ -12,7 +12,7 @@ if (signingPropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.example.study_planner"
+    namespace = "com.freelince.study_planner"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -25,7 +25,7 @@ android {
     defaultConfig {
         multiDexEnabled = true
         // Replace with the permanent, owner-controlled application ID before store publication.
-        applicationId = "com.example.study_planner"
+        applicationId = "com.freelince.study_planner"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

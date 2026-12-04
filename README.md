@@ -180,7 +180,7 @@ Flutter source, Android host project and generated Stacked files are present. Gi
 - [x] Subject management: create, update, archive and permanent-delete repository behavior is covered by in-memory tests; dashboard startup is covered by a widget test. GitHub Actions run #15 passed all six tests.
 - [ ] Remaining feature-specific repositories and CRUD tests will be added with their feature milestones; migration upgrade paths are pending until schema changes are introduced.
 - [ ] Current SVG illustration is a lightweight layered vector with a floating/tilt animation; richer per-feature icon set remains pending.
-- [ ] Production Android signing and the permanent application ID are not configured. The current `com.example.study_planner` ID must be replaced with the owner's chosen unique ID before store publication; signing credentials must remain outside Git.
+- [ ] Production Android signing and the permanent application ID are not configured. The current `com.freelince.study_planner` ID must be replaced with the owner's chosen unique ID before store publication; signing credentials must remain outside Git.
 - [x] Physical-device airplane-mode verification passed on 2026-12-04, as confirmed by the project owner.
 - [x] GitHub Actions run #43 (`47192136807`) passed dependency installation, Stacked code generation, `flutter analyze --no-fatal-infos`, all 38 tests and the Android release APK build. This verifies unsigned release packaging in CI, not production signing or store readiness.
 
