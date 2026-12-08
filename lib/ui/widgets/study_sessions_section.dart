@@ -217,7 +217,7 @@ Future<void> _showSessionDialog(
                   ),
                   const SizedBox(height: 8),
                   DropdownButtonFormField<int?>(
-                    value: subjectId,
+                    initialValue: subjectId,
                     isExpanded: true,
                     decoration: const InputDecoration(labelText: 'Subject (optional)'),
                     items: [

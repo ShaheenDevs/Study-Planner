@@ -359,7 +359,7 @@ Future<void> _showTaskDialog(
                   ),
                   const SizedBox(height: 8),
                   DropdownButtonFormField<int?>(
-                    value: subjectId,
+                    initialValue: subjectId,
                     isExpanded: true,
                     decoration: const InputDecoration(labelText: 'Subject (optional)'),
                     items: [
@@ -377,7 +377,7 @@ Future<void> _showTaskDialog(
                   ),
                   const SizedBox(height: 8),
                   DropdownButtonFormField<int>(
-                    value: priority,
+                    initialValue: priority,
                     decoration: const InputDecoration(labelText: 'Priority'),
                     items: const [
                       DropdownMenuItem(value: 0, child: Text('Low')),
@@ -463,8 +463,8 @@ Future<void> _showTaskDialog(
         ),
       ),
     );
-
     if (draft == null) return;
+    if (!context.mounted) return;
     await _perform(
       context,
       () => task == null

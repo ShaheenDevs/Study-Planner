@@ -176,7 +176,7 @@ Future<void> _showNoteDialog(
                         : null,
                   ),
                   DropdownButtonFormField<int?>(
-                    value: selectedSubjectId,
+                    initialValue: selectedSubjectId,
                     decoration: const InputDecoration(labelText: 'Subject'),
                     items: [
                       const DropdownMenuItem<int?>(

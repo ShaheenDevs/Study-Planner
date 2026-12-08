@@ -203,7 +203,7 @@ Future<void> _showReminderDialog(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               DropdownButtonFormField<_ReminderTarget>(
-                value: selectedTarget,
+                initialValue: selectedTarget,
                 isExpanded: true,
                 decoration: const InputDecoration(labelText: 'Task or exam'),
                 items: [
@@ -249,7 +249,7 @@ Future<void> _showReminderDialog(
               ),
               const SizedBox(height: 10),
               DropdownButtonFormField<String>(
-                value: repeatRule,
+                initialValue: repeatRule,
                 decoration: const InputDecoration(labelText: 'Repeat'),
                 items: const [
                   DropdownMenuItem(value: 'none', child: Text('Does not repeat')),

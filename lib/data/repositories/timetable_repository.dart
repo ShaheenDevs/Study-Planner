@@ -94,7 +94,7 @@ class TimetableRepository {
       final overlaps =
           startMinutes < existing.endMinutes && endMinutes > existing.startMinutes;
       if (overlaps) {
-        throw TimetableConflictException(
+        throw const TimetableConflictException(
           'This time overlaps another study period on the selected day.',
         );
       }

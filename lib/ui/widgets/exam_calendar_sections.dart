@@ -416,7 +416,7 @@ Future<void> _showExamDialog(
                   ),
                   const SizedBox(height: 8),
                   DropdownButtonFormField<int?>(
-                    value: subjectId,
+                    initialValue: subjectId,
                     isExpanded: true,
                     decoration:
                         const InputDecoration(labelText: 'Subject (optional)'),
@@ -503,6 +503,7 @@ Future<void> _showExamDialog(
       ),
     );
     if (draft == null) return;
+    if (!context.mounted) return;
     await _runExamAction(
       context,
       () => exam == null

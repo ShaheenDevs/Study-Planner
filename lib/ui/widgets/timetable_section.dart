@@ -282,7 +282,7 @@ Future<void> _showEntryDialog(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   DropdownButtonFormField<int>(
-                    value: subjectId,
+                    initialValue: subjectId,
                     isExpanded: true,
                     decoration:
                         const InputDecoration(labelText: 'Subject'),
@@ -301,7 +301,7 @@ Future<void> _showEntryDialog(
                   ),
                   const SizedBox(height: 10),
                   DropdownButtonFormField<int>(
-                    value: weekday,
+                    initialValue: weekday,
                     decoration: const InputDecoration(labelText: 'Day'),
                     items: const [
                       DropdownMenuItem(value: 1, child: Text('Monday')),
