@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../data/local/database/local_database.dart';
 import '../../data/repositories/timetable_repository.dart';
 import '../common/app_colors.dart';
+import '../common/app_bottom_sheet.dart';
 import 'common/glass_surface.dart';
 import '../views/dashboard/dashboard_viewmodel.dart';
 
@@ -203,9 +204,12 @@ class TimetableSection extends StatelessWidget {
                                     entry: entry,
                                   );
                                 } else if (action == 'delete') {
-                                  final confirmed = await showDialog<bool>(
+                                  final confirmed =
+                                      await showModalBottomSheet<bool>(
                                     context: context,
-                                    builder: (dialogContext) => AlertDialog(
+                                    isScrollControlled: true,
+                                    useSafeArea: true,
+                                    builder: (sheetContext) => AppBottomSheet(
                                       title: const Text('Remove study period?'),
                                       content: const Text(
                                         'This will remove the period from your weekly timetable.',
@@ -213,12 +217,12 @@ class TimetableSection extends StatelessWidget {
                                       actions: [
                                         TextButton(
                                           onPressed: () => Navigator.pop(
-                                              dialogContext, false),
+                                              sheetContext, false),
                                           child: const Text('Cancel'),
                                         ),
                                         FilledButton(
-                                          onPressed: () => Navigator.pop(
-                                              dialogContext, true),
+                                          onPressed: () =>
+                                              Navigator.pop(sheetContext, true),
                                           child: const Text('Remove'),
                                         ),
                                       ],
@@ -266,36 +270,34 @@ Future<void> _showEntryDialog(
   var endMinutes = entry?.endMinutes ?? 10 * 60;
   var timeError = false;
   final labelController = TextEditingController(text: entry?.label ?? '');
-  final locationController =
-      TextEditingController(text: entry?.location ?? '');
+  final locationController = TextEditingController(text: entry?.location ?? '');
 
   try {
-    final draft = await showDialog<_TimetableDraft>(
+    final draft = await showModalBottomSheet<_TimetableDraft>(
       context: context,
-      builder: (dialogContext) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AppBottomSheet(
           title: Text(entry == null ? 'Add study period' : 'Edit study period'),
           content: Form(
             key: formKey,
-            child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   DropdownButtonFormField<int>(
                     initialValue: subjectId,
                     isExpanded: true,
-                    decoration:
-                        const InputDecoration(labelText: 'Subject'),
+                  decoration: const InputDecoration(labelText: 'Subject'),
                     items: [
                       for (final subject in subjects)
                         DropdownMenuItem(
                           value: subject.id,
-                          child: Text(subject.name,
-                              overflow: TextOverflow.ellipsis),
+                        child:
+                            Text(subject.name, overflow: TextOverflow.ellipsis),
                         ),
                     ],
-                    onChanged: (value) =>
-                        setDialogState(() => subjectId = value),
+                  onChanged: (value) => setDialogState(() => subjectId = value),
                     validator: (value) =>
                         value == null ? 'Choose a subject' : null,
                   ),
@@ -347,8 +349,7 @@ Future<void> _showEntryDialog(
                             );
                             if (selected != null) {
                               setDialogState(() {
-                                endMinutes =
-                                    selected.hour * 60 + selected.minute;
+                              endMinutes = selected.hour * 60 + selected.minute;
                                 timeError = false;
                               });
                             }
@@ -386,10 +387,9 @@ Future<void> _showEntryDialog(
                 ],
               ),
             ),
-          ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
+              onPressed: () => Navigator.pop(sheetContext),
               child: const Text('Cancel'),
             ),
             FilledButton(
@@ -400,7 +400,7 @@ Future<void> _showEntryDialog(
                   return;
                 }
                 Navigator.pop(
-                  dialogContext,
+                  sheetContext,
                   _TimetableDraft(
                     subjectId: subjectId!,
                     weekday: weekday,

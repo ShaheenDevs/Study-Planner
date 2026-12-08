@@ -15,6 +15,7 @@ import '../../../data/repositories/study_progress_repository.dart';
 import '../../../services/local_notification_service.dart';
 
 import '../../common/app_colors.dart';
+import '../../common/app_bottom_sheet.dart';
 import '../../widgets/common/glass_surface.dart';
 import '../../widgets/timetable_section.dart';
 import '../../widgets/study_sessions_section.dart';
@@ -47,7 +48,8 @@ class DashboardView extends StackedView<DashboardViewModel> {
                         ? 28.0
                         : 18.0;
                 return SingleChildScrollView(
-                  padding: EdgeInsets.fromLTRB(horizontalPadding, 18, horizontalPadding, 32),
+                  padding: EdgeInsets.fromLTRB(
+                      horizontalPadding, 18, horizontalPadding, 32),
                   child: Center(
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 980),
@@ -63,7 +65,8 @@ class DashboardView extends StackedView<DashboardViewModel> {
                   const SizedBox(height: 7),
                   Text(
                     viewModel.greeting,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                            style:
+                                Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: kcMuted,
                         ),
                   ),
@@ -217,12 +220,17 @@ class _DashboardHeader extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: Colors.white),
             ),
-            child: const Icon(Icons.auto_stories_rounded, color: kcPrimaryDark, semanticLabel: 'Study Planner'),
+            child: const Icon(Icons.auto_stories_rounded,
+                color: kcPrimaryDark, semanticLabel: 'Study Planner'),
           ),
           const SizedBox(width: 12),
           const Expanded(
-            child: Text('STUDY PLANNER', style: TextStyle(
-              color: kcInk, fontSize: 12, fontWeight: FontWeight.w800, letterSpacing: 1.5,
+            child: Text('STUDY PLANNER',
+                style: TextStyle(
+                  color: kcInk,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.5,
             )),
           ),
           Semantics(
@@ -239,7 +247,12 @@ class _DashboardHeader extends StatelessWidget {
               child: const Row(mainAxisSize: MainAxisSize.min, children: [
                 Icon(Icons.cloud_done_rounded, color: kcPrimaryDark, size: 17),
                 SizedBox(width: 6),
-                Text('OFFLINE', style: TextStyle(color: kcInk, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 0.7)),
+                Text('OFFLINE',
+                    style: TextStyle(
+                        color: kcInk,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.7)),
               ]),
             ),
           ),
@@ -267,7 +280,9 @@ class _WelcomeCardState extends State<_WelcomeCard>
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (MediaQuery.of(context).disableAnimations) {
-      _controller..stop()..value = 0;
+      _controller
+        ..stop()
+        ..value = 0;
     } else if (!_controller.isAnimating) {
       _controller.repeat(reverse: true);
     }
@@ -374,7 +389,6 @@ class _FoundationNote extends StatelessWidget {
   }
 }
 
-
 class _SubjectsSection extends StatelessWidget {
   const _SubjectsSection({required this.viewModel});
 
@@ -400,7 +414,8 @@ class _SubjectsSection extends StatelessWidget {
               style: FilledButton.styleFrom(
                 backgroundColor: kcPrimaryDark,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
               ),
             ),
           ],
@@ -432,7 +447,8 @@ class _SubjectsSection extends StatelessWidget {
               return const GlassSurface(
                 child: Row(
                   children: [
-                    Icon(Icons.menu_book_rounded, color: kcPrimaryDark, size: 25),
+                    Icon(Icons.menu_book_rounded,
+                        color: kcPrimaryDark, size: 25),
                     SizedBox(width: 12),
                     Expanded(
                       child: Text(
@@ -448,14 +464,16 @@ class _SubjectsSection extends StatelessWidget {
               children: [
                 for (final subject in subjects) ...[
                   GlassSurface(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 10),
                     child: Row(
                       children: [
                         Container(
                           width: 42,
                           height: 42,
                           decoration: BoxDecoration(
-                            color: Color(subject.colorValue).withValues(alpha: 0.18),
+                            color: Color(subject.colorValue)
+                                .withValues(alpha: 0.18),
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: Icon(
@@ -481,7 +499,8 @@ class _SubjectsSection extends StatelessWidget {
                                   subject.description!,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(color: kcMuted, fontSize: 12),
+                                  style: const TextStyle(
+                                      color: kcMuted, fontSize: 12),
                                 ),
                             ],
                           ),
@@ -490,14 +509,16 @@ class _SubjectsSection extends StatelessWidget {
                           tooltip: 'Subject actions',
                           onSelected: (action) async {
                             if (action == 'edit') {
-                              await _showSubjectDialog(context, viewModel, subject: subject);
+                              await _showSubjectDialog(context, viewModel,
+                                  subject: subject);
                             } else if (action == 'archive') {
                               await viewModel.archiveSubject(subject.id);
                             }
                           },
                           itemBuilder: (context) => const [
                             PopupMenuItem(value: 'edit', child: Text('Edit')),
-                            PopupMenuItem(value: 'archive', child: Text('Archive')),
+                            PopupMenuItem(
+                                value: 'archive', child: Text('Archive')),
                           ],
                         ),
                       ],
@@ -524,9 +545,11 @@ Future<void> _showSubjectDialog(
       TextEditingController(text: subject?.description ?? '');
   final formKey = GlobalKey<FormState>();
   try {
-    final result = await showDialog<bool>(
+    final result = await showModalBottomSheet<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheetContext) => AppBottomSheet(
         title: Text(subject == null ? 'Add subject' : 'Edit subject'),
         content: Form(
           key: formKey,
@@ -560,13 +583,13 @@ Future<void> _showSubjectDialog(
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
+            onPressed: () => Navigator.pop(sheetContext, false),
             child: const Text('Cancel'),
           ),
           FilledButton(
             onPressed: () {
               if (formKey.currentState!.validate()) {
-                Navigator.pop(dialogContext, true);
+                Navigator.pop(sheetContext, true);
               }
             },
             child: const Text('Save'),

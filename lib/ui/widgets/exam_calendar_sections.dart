@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/local/database/local_database.dart';
 import '../common/app_colors.dart';
+import '../common/app_bottom_sheet.dart';
 import '../views/dashboard/dashboard_viewmodel.dart';
 import 'common/glass_surface.dart';
 
@@ -106,18 +107,20 @@ class ExamManagementSection extends StatelessWidget {
     DashboardViewModel viewModel,
     Exam exam,
   ) async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showModalBottomSheet<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheetContext) => AppBottomSheet(
         title: const Text('Delete exam?'),
         content: Text('“${exam.title}” will be permanently removed.'),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
+            onPressed: () => Navigator.pop(sheetContext, false),
             child: const Text('Keep exam'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
+            onPressed: () => Navigator.pop(sheetContext, true),
             child: const Text('Delete'),
           ),
         ],
@@ -236,8 +239,7 @@ class _StudyCalendarSectionState extends State<StudyCalendarSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Study calendar',
-            style: Theme.of(context).textTheme.titleLarge),
+        Text('Study calendar', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 12),
         GlassSurface(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
@@ -262,7 +264,8 @@ class _StudyCalendarSectionState extends State<StudyCalendarSection> {
           stream: widget.viewModel.exams,
           builder: (context, examSnapshot) => StreamBuilder<List<Task>>(
             stream: widget.viewModel.tasks,
-            builder: (context, taskSnapshot) => StreamBuilder<List<StudySession>>(
+            builder: (context, taskSnapshot) =>
+                StreamBuilder<List<StudySession>>(
               stream: widget.viewModel.studySessions,
               builder: (context, sessionSnapshot) {
                 if (examSnapshot.hasError ||
@@ -349,9 +352,10 @@ class _StudyCalendarSectionState extends State<StudyCalendarSection> {
                               ),
                             ),
                             Text(
-                              TimeOfDay.fromDateTime(event.time).format(context),
-                              style: const TextStyle(
-                                  color: kcMuted, fontSize: 12),
+                              TimeOfDay.fromDateTime(event.time)
+                                  .format(context),
+                              style:
+                                  const TextStyle(color: kcMuted, fontSize: 12),
                             ),
                           ],
                         ),
@@ -394,14 +398,15 @@ Future<void> _showExamDialog(
   DateTime examAt = exam?.examAt ?? DateTime.now().add(const Duration(days: 7));
 
   try {
-    final draft = await showDialog<_ExamDraft>(
+    final draft = await showModalBottomSheet<_ExamDraft>(
       context: context,
-      builder: (dialogContext) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AppBottomSheet(
           title: Text(exam == null ? 'Add an exam' : 'Edit exam'),
           content: Form(
             key: formKey,
-            child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -409,8 +414,7 @@ Future<void> _showExamDialog(
                     controller: titleController,
                     maxLength: 180,
                     decoration: const InputDecoration(labelText: 'Exam title'),
-                    validator: (value) =>
-                        value == null || value.trim().isEmpty
+                  validator: (value) => value == null || value.trim().isEmpty
                             ? 'Enter an exam title'
                             : null,
                   ),
@@ -428,12 +432,11 @@ Future<void> _showExamDialog(
                       for (final subject in subjects)
                         DropdownMenuItem<int?>(
                           value: subject.id,
-                          child: Text(subject.name,
-                              overflow: TextOverflow.ellipsis),
+                        child:
+                            Text(subject.name, overflow: TextOverflow.ellipsis),
                         ),
                     ],
-                    onChanged: (value) =>
-                        setDialogState(() => subjectId = value),
+                  onChanged: (value) => setDialogState(() => subjectId = value),
                   ),
                   const SizedBox(height: 8),
                   OutlinedButton.icon(
@@ -477,17 +480,16 @@ Future<void> _showExamDialog(
                 ],
               ),
             ),
-          ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
+              onPressed: () => Navigator.pop(sheetContext),
               child: const Text('Cancel'),
             ),
             FilledButton(
               onPressed: () {
                 if (!formKey.currentState!.validate()) return;
                 Navigator.pop(
-                  dialogContext,
+                  sheetContext,
                   _ExamDraft(
                     subjectId: subjectId,
                     title: titleController.text.trim(),

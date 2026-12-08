@@ -13,6 +13,7 @@ import 'package:study_planner/data/repositories/reminder_repository.dart';
 import 'package:study_planner/data/repositories/study_progress_repository.dart';
 import 'package:study_planner/services/local_notification_service.dart';
 import 'package:study_planner/main.dart';
+import 'package:study_planner/ui/common/app_bottom_sheet.dart';
 
 void main() {
   late LocalDatabase database;
@@ -84,7 +85,25 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 1));
   });
-  testWidgets('dashboard remains accessible on a narrow phone layout', (tester) async {
+
+  testWidgets('subject editor opens in a bottom sheet', (tester) async {
+    await tester.pumpWidget(const StudyPlannerApp());
+    await tester.pump();
+
+    await tester.tap(find.text('Add subject'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.byType(AppBottomSheet), findsOneWidget);
+    expect(find.text('Subject name'), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 1));
+  });
+
+  testWidgets('dashboard remains accessible on a narrow phone layout',
+      (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(360, 800);
     addTearDown(() {

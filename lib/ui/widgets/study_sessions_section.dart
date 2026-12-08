@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../data/local/database/local_database.dart';
 import '../../data/repositories/study_session_repository.dart';
 import '../common/app_colors.dart';
+import '../common/app_bottom_sheet.dart';
 import 'common/glass_surface.dart';
 import '../views/dashboard/dashboard_viewmodel.dart';
 
@@ -36,7 +37,8 @@ class StudySessionsSection extends StatelessWidget {
               style: FilledButton.styleFrom(
                 backgroundColor: kcPrimaryDark,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
               ),
             ),
           ],
@@ -76,14 +78,16 @@ class StudySessionsSection extends StatelessWidget {
               children: [
                 for (final session in sessions) ...[
                   GlassSurface(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 12),
                     child: Row(
                       children: [
                         Container(
                           width: 42,
                           height: 42,
                           decoration: BoxDecoration(
-                            color: session.status == StudySessionRepository.completed
+                            color: session.status ==
+                                    StudySessionRepository.completed
                                 ? kcMint
                                 : kcLavender,
                             borderRadius: BorderRadius.circular(14),
@@ -91,7 +95,8 @@ class StudySessionsSection extends StatelessWidget {
                           child: Icon(
                             session.status == StudySessionRepository.completed
                                 ? Icons.check_rounded
-                                : session.status == StudySessionRepository.running
+                                : session.status ==
+                                        StudySessionRepository.running
                                     ? Icons.play_arrow_rounded
                                     : Icons.menu_book_rounded,
                             color: kcPrimaryDark,
@@ -112,22 +117,29 @@ class StudySessionsSection extends StatelessWidget {
                               const SizedBox(height: 3),
                               Text(
                                 '${_dateLabel(session.plannedStart)} • ${_clock(session.plannedStart)}–${_clock(session.plannedEnd)}',
-                                style: const TextStyle(color: kcMuted, fontSize: 11),
+                                style: const TextStyle(
+                                    color: kcMuted, fontSize: 11),
                               ),
-                              if (session.status == StudySessionRepository.completed)
+                              if (session.status ==
+                                  StudySessionRepository.completed)
                                 Text(
                                   'Completed • ${session.durationMinutes ?? 0} min tracked',
-                                  style: const TextStyle(color: kcPrimaryDark, fontSize: 11),
+                                  style: const TextStyle(
+                                      color: kcPrimaryDark, fontSize: 11),
                                 )
-                              else if (session.status == StudySessionRepository.running)
+                              else if (session.status ==
+                                  StudySessionRepository.running)
                                 const Text(
                                   'In progress',
-                                  style: TextStyle(color: kcPrimaryDark, fontSize: 11),
+                                  style: TextStyle(
+                                      color: kcPrimaryDark, fontSize: 11),
                                 )
-                              else if (session.status == StudySessionRepository.cancelled)
+                              else if (session.status ==
+                                  StudySessionRepository.cancelled)
                                 const Text(
                                   'Cancelled',
-                                  style: TextStyle(color: kcMuted, fontSize: 11),
+                                  style:
+                                      TextStyle(color: kcMuted, fontSize: 11),
                                 ),
                             ],
                           ),
@@ -137,24 +149,34 @@ class StudySessionsSection extends StatelessWidget {
                             tooltip: 'Session actions',
                             onSelected: (action) async {
                               if (action == 'start') {
-                                await _perform(context, () => viewModel.startStudySession(session.id));
+                                await _perform(
+                                    context,
+                                    () => viewModel
+                                        .startStudySession(session.id));
                               } else if (action == 'cancel') {
-                                await _perform(context, () => viewModel.cancelStudySession(session.id));
+                                await _perform(
+                                    context,
+                                    () => viewModel
+                                        .cancelStudySession(session.id));
                               }
                             },
                             itemBuilder: (context) => const [
-                              PopupMenuItem(value: 'start', child: Text('Start session')),
-                              PopupMenuItem(value: 'cancel', child: Text('Cancel')),
+                              PopupMenuItem(
+                                  value: 'start', child: Text('Start session')),
+                              PopupMenuItem(
+                                  value: 'cancel', child: Text('Cancel')),
                             ],
                           )
-                        else if (session.status == StudySessionRepository.running)
+                        else if (session.status ==
+                            StudySessionRepository.running)
                           IconButton(
                             tooltip: 'Complete session',
                             onPressed: () => _perform(
                               context,
                               () => viewModel.completeStudySession(session.id),
                             ),
-                            icon: const Icon(Icons.check_circle_outline_rounded, color: kcPrimaryDark),
+                            icon: const Icon(Icons.check_circle_outline_rounded,
+                                color: kcPrimaryDark),
                           ),
                       ],
                     ),
@@ -170,7 +192,8 @@ class StudySessionsSection extends StatelessWidget {
   }
 }
 
-Future<void> _perform(BuildContext context, Future<void> Function() action) async {
+Future<void> _perform(
+    BuildContext context, Future<void> Function() action) async {
   try {
     await action();
   } on Object catch (error) {
@@ -196,14 +219,15 @@ Future<void> _showSessionDialog(
   var endTime = const TimeOfDay(hour: 17, minute: 0);
 
   try {
-    final draft = await showDialog<_SessionDraft>(
+    final draft = await showModalBottomSheet<_SessionDraft>(
       context: context,
-      builder: (dialogContext) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AppBottomSheet(
           title: const Text('Plan a study session'),
           content: Form(
             key: formKey,
-            child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -219,7 +243,8 @@ Future<void> _showSessionDialog(
                   DropdownButtonFormField<int?>(
                     initialValue: subjectId,
                     isExpanded: true,
-                    decoration: const InputDecoration(labelText: 'Subject (optional)'),
+                  decoration:
+                      const InputDecoration(labelText: 'Subject (optional)'),
                     items: [
                       const DropdownMenuItem<int?>(
                         value: null,
@@ -228,7 +253,8 @@ Future<void> _showSessionDialog(
                       for (final subject in subjects)
                         DropdownMenuItem<int?>(
                           value: subject.id,
-                          child: Text(subject.name, overflow: TextOverflow.ellipsis),
+                        child:
+                            Text(subject.name, overflow: TextOverflow.ellipsis),
                         ),
                     ],
                     onChanged: (value) => setDialogState(() => subjectId = value),
@@ -242,7 +268,11 @@ Future<void> _showSessionDialog(
                         firstDate: DateTime(2020),
                         lastDate: DateTime(2100),
                       );
-                      if (date != null) setDialogState(() => selectedDate = DateUtils.dateOnly(date));
+                    if (date != null) {
+                      setDialogState(
+                        () => selectedDate = DateUtils.dateOnly(date),
+                      );
+                    }
                     },
                     icon: const Icon(Icons.calendar_today_rounded),
                     label: Text(_dateLabel(selectedDate)),
@@ -252,8 +282,11 @@ Future<void> _showSessionDialog(
                       Expanded(
                         child: OutlinedButton(
                           onPressed: () async {
-                            final value = await showTimePicker(context: context, initialTime: startTime);
-                            if (value != null) setDialogState(() => startTime = value);
+                          final value = await showTimePicker(
+                              context: context, initialTime: startTime);
+                          if (value != null) {
+                            setDialogState(() => startTime = value);
+                          }
                           },
                           child: Text('Start ${startTime.format(context)}'),
                         ),
@@ -262,8 +295,11 @@ Future<void> _showSessionDialog(
                       Expanded(
                         child: OutlinedButton(
                           onPressed: () async {
-                            final value = await showTimePicker(context: context, initialTime: endTime);
-                            if (value != null) setDialogState(() => endTime = value);
+                          final value = await showTimePicker(
+                              context: context, initialTime: endTime);
+                          if (value != null) {
+                            setDialogState(() => endTime = value);
+                          }
                           },
                           child: Text('End ${endTime.format(context)}'),
                         ),
@@ -273,15 +309,15 @@ Future<void> _showSessionDialog(
                   TextField(
                     controller: notesController,
                     maxLines: 2,
-                    decoration: const InputDecoration(labelText: 'Notes (optional)'),
+                  decoration:
+                      const InputDecoration(labelText: 'Notes (optional)'),
                   ),
                 ],
               ),
             ),
-          ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
+              onPressed: () => Navigator.pop(sheetContext),
               child: const Text('Cancel'),
             ),
             FilledButton(
@@ -303,12 +339,14 @@ Future<void> _showSessionDialog(
                 );
                 if (!end.isAfter(start)) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('End time must be later than start time.')),
+                    const SnackBar(
+                        content:
+                            Text('End time must be later than start time.')),
                   );
                   return;
                 }
                 Navigator.pop(
-                  dialogContext,
+                  sheetContext,
                   _SessionDraft(
                     subjectId: subjectId,
                     title: titleController.text.trim(),
@@ -356,7 +394,8 @@ class _SessionDraft {
   final String notes;
 }
 
-String _dateLabel(DateTime date) => '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
+String _dateLabel(DateTime date) =>
+    '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
 
 String _clock(DateTime date) {
   final hour = date.hour % 12 == 0 ? 12 : date.hour % 12;

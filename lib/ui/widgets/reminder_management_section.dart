@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/local/database/local_database.dart';
 import '../common/app_colors.dart';
+import '../common/app_bottom_sheet.dart';
 import '../views/dashboard/dashboard_viewmodel.dart';
 import 'common/glass_surface.dart';
 
@@ -38,7 +39,8 @@ class ReminderManagementSection extends StatelessWidget {
                     FilledButton.icon(
                       onPressed: tasks.isEmpty && exams.isEmpty
                           ? null
-                          : () => _showReminderDialog(context, viewModel, tasks, exams),
+                          : () => _showReminderDialog(
+                              context, viewModel, tasks, exams),
                       icon: const Icon(Icons.add_alert_rounded, size: 18),
                       label: const Text('Add reminder'),
                       style: FilledButton.styleFrom(
@@ -53,7 +55,8 @@ class ReminderManagementSection extends StatelessWidget {
                   stream: viewModel.reminders,
                   builder: (context, snapshot) {
                     if (snapshot.hasError) {
-                      return const GlassSurface(child: Text('Could not load reminders.'));
+                      return const GlassSurface(
+                          child: Text('Could not load reminders.'));
                     }
                     if (!snapshot.hasData) {
                       return const GlassSurface(
@@ -82,7 +85,8 @@ class ReminderManagementSection extends StatelessWidget {
                       children: [
                         for (final reminder in reminders) ...[
                           GlassSurface(
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 14, vertical: 10),
                             child: Row(
                               children: [
                                 const Icon(Icons.notifications_active_outlined,
@@ -90,10 +94,12 @@ class ReminderManagementSection extends StatelessWidget {
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        targetTitles['${reminder.targetType}:${reminder.targetId}'] ??
+                                        targetTitles[
+                                                '${reminder.targetType}:${reminder.targetId}'] ??
                                             'Study reminder',
                                         style: const TextStyle(
                                           color: kcInk,
@@ -102,7 +108,8 @@ class ReminderManagementSection extends StatelessWidget {
                                       ),
                                       Text(
                                         _formatReminder(reminder),
-                                        style: const TextStyle(color: kcMuted, fontSize: 12),
+                                        style: const TextStyle(
+                                            color: kcMuted, fontSize: 12),
                                       ),
                                     ],
                                   ),
@@ -112,7 +119,8 @@ class ReminderManagementSection extends StatelessWidget {
                                   onPressed: () async {
                                     await viewModel.deleteReminder(reminder.id);
                                   },
-                                  icon: const Icon(Icons.delete_outline_rounded),
+                                  icon:
+                                      const Icon(Icons.delete_outline_rounded),
                                 ),
                               ],
                             ),
@@ -192,13 +200,14 @@ Future<void> _showReminderDialog(
   String repeatRule = 'none';
   String? validationMessage;
 
-  final draft = await showDialog<_ReminderDraft>(
+  final draft = await showModalBottomSheet<_ReminderDraft>(
     context: context,
-    builder: (dialogContext) => StatefulBuilder(
-      builder: (context, setDialogState) => AlertDialog(
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (sheetContext) => StatefulBuilder(
+      builder: (context, setDialogState) => AppBottomSheet(
         title: const Text('Add reminder'),
-        content: SingleChildScrollView(
-          child: Column(
+        content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -216,7 +225,8 @@ Future<void> _showReminderDialog(
                       ),
                     ),
                 ],
-                onChanged: (value) => setDialogState(() => selectedTarget = value),
+              onChanged: (value) =>
+                  setDialogState(() => selectedTarget = value),
               ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
@@ -270,22 +280,22 @@ Future<void> _showReminderDialog(
                 ),
             ],
           ),
-        ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
+            onPressed: () => Navigator.pop(sheetContext),
             child: const Text('Cancel'),
           ),
           FilledButton(
             onPressed: () {
-              if (selectedTarget == null || !selectedAt.isAfter(DateTime.now())) {
+              if (selectedTarget == null ||
+                  !selectedAt.isAfter(DateTime.now())) {
                 setDialogState(() {
                   validationMessage = 'Choose a reminder time in the future.';
                 });
                 return;
               }
               Navigator.pop(
-                dialogContext,
+                sheetContext,
                 _ReminderDraft(
                   target: selectedTarget!,
                   scheduledAt: selectedAt,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/local/database/local_database.dart';
 import '../common/app_colors.dart';
+import '../common/app_bottom_sheet.dart';
 import '../views/dashboard/dashboard_viewmodel.dart';
 import 'common/glass_surface.dart';
 
@@ -16,17 +17,21 @@ class NotesManagementSection extends StatelessWidget {
       stream: viewModel.subjects,
       builder: (context, subjectSnapshot) {
         final subjects = subjectSnapshot.data ?? const <Subject>[];
-        final subjectsById = {for (final subject in subjects) subject.id: subject};
+        final subjectsById = {
+          for (final subject in subjects) subject.id: subject
+        };
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 Expanded(
-                  child: Text('Notes', style: Theme.of(context).textTheme.titleLarge),
+                  child: Text('Notes',
+                      style: Theme.of(context).textTheme.titleLarge),
                 ),
                 FilledButton.icon(
-                  onPressed: () => _showNoteDialog(context, viewModel, subjects),
+                  onPressed: () =>
+                      _showNoteDialog(context, viewModel, subjects),
                   icon: const Icon(Icons.add_rounded, size: 18),
                   label: const Text('Add note'),
                   style: FilledButton.styleFrom(
@@ -41,7 +46,8 @@ class NotesManagementSection extends StatelessWidget {
               stream: viewModel.notes,
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
-                  return const GlassSurface(child: Text('Could not load your notes.'));
+                  return const GlassSurface(
+                      child: Text('Could not load your notes.'));
                 }
                 if (!snapshot.hasData) {
                   return const GlassSurface(
@@ -53,7 +59,8 @@ class NotesManagementSection extends StatelessWidget {
                   return const GlassSurface(
                     child: Row(
                       children: [
-                        Icon(Icons.sticky_note_2_outlined, color: kcPrimaryDark, size: 25),
+                        Icon(Icons.sticky_note_2_outlined,
+                            color: kcPrimaryDark, size: 25),
                         SizedBox(width: 12),
                         Expanded(
                           child: Text(
@@ -69,13 +76,15 @@ class NotesManagementSection extends StatelessWidget {
                   children: [
                     for (final note in notes) ...[
                       GlassSurface(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 10),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const Padding(
                               padding: EdgeInsets.only(top: 3),
-                              child: Icon(Icons.note_alt_outlined, color: kcPrimaryDark),
+                              child: Icon(Icons.note_alt_outlined,
+                                  color: kcPrimaryDark),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -92,8 +101,10 @@ class NotesManagementSection extends StatelessWidget {
                                   ),
                                   if (note.subjectId != null)
                                     Text(
-                                      subjectsById[note.subjectId]?.name ?? 'Subject',
-                                      style: const TextStyle(color: kcPrimaryDark, fontSize: 11),
+                                      subjectsById[note.subjectId]?.name ??
+                                          'Subject',
+                                      style: const TextStyle(
+                                          color: kcPrimaryDark, fontSize: 11),
                                     ),
                                   if (note.content.isNotEmpty)
                                     Padding(
@@ -102,7 +113,8 @@ class NotesManagementSection extends StatelessWidget {
                                         note.content,
                                         maxLines: 3,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(color: kcMuted, height: 1.35),
+                                        style: const TextStyle(
+                                            color: kcMuted, height: 1.35),
                                       ),
                                     ),
                                 ],
@@ -119,12 +131,15 @@ class NotesManagementSection extends StatelessWidget {
                                     note: note,
                                   );
                                 } else if (action == 'delete') {
-                                  await _confirmDelete(context, viewModel, note);
+                                  await _confirmDelete(
+                                      context, viewModel, note);
                                 }
                               },
                               itemBuilder: (context) => const [
-                                PopupMenuItem(value: 'edit', child: Text('Edit')),
-                                PopupMenuItem(value: 'delete', child: Text('Delete')),
+                                PopupMenuItem(
+                                    value: 'edit', child: Text('Edit')),
+                                PopupMenuItem(
+                                    value: 'delete', child: Text('Delete')),
                               ],
                             ),
                           ],
@@ -155,14 +170,15 @@ Future<void> _showNoteDialog(
   final formKey = GlobalKey<FormState>();
 
   try {
-    final saved = await showDialog<bool>(
+    final saved = await showModalBottomSheet<bool>(
       context: context,
-      builder: (dialogContext) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AppBottomSheet(
           title: Text(note == null ? 'Add note' : 'Edit note'),
           content: Form(
             key: formKey,
-            child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -205,16 +221,15 @@ Future<void> _showNoteDialog(
                 ],
               ),
             ),
-          ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(dialogContext, false),
+              onPressed: () => Navigator.pop(sheetContext, false),
               child: const Text('Cancel'),
             ),
             FilledButton(
               onPressed: () {
                 if (formKey.currentState!.validate()) {
-                  Navigator.pop(dialogContext, true);
+                  Navigator.pop(sheetContext, true);
                 }
               },
               child: const Text('Save'),
@@ -257,18 +272,20 @@ Future<void> _confirmDelete(
   DashboardViewModel viewModel,
   Note note,
 ) async {
-  final confirmed = await showDialog<bool>(
+  final confirmed = await showModalBottomSheet<bool>(
     context: context,
-    builder: (dialogContext) => AlertDialog(
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (sheetContext) => AppBottomSheet(
       title: const Text('Delete note?'),
       content: Text('“${note.title}” will be permanently removed.'),
       actions: [
         TextButton(
-          onPressed: () => Navigator.pop(dialogContext, false),
+          onPressed: () => Navigator.pop(sheetContext, false),
           child: const Text('Keep note'),
         ),
         FilledButton(
-          onPressed: () => Navigator.pop(dialogContext, true),
+          onPressed: () => Navigator.pop(sheetContext, true),
           child: const Text('Delete'),
         ),
       ],

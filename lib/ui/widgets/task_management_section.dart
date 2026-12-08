@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/local/database/local_database.dart';
 import '../common/app_colors.dart';
+import '../common/app_bottom_sheet.dart';
 import '../views/dashboard/dashboard_viewmodel.dart';
 import 'common/glass_surface.dart';
 
@@ -42,7 +43,8 @@ class _TaskManagementSectionState extends State<TaskManagementSection> {
               style: FilledButton.styleFrom(
                 backgroundColor: kcPrimaryDark,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
               ),
             ),
           ],
@@ -61,7 +63,9 @@ class _TaskManagementSectionState extends State<TaskManagementSection> {
           stream: widget.viewModel.subjects,
           builder: (context, subjectSnapshot) {
             final subjects = subjectSnapshot.data ?? const <Subject>[];
-            final subjectsById = {for (final subject in subjects) subject.id: subject};
+            final subjectsById = {
+              for (final subject in subjects) subject.id: subject
+            };
             return StreamBuilder<List<Task>>(
               stream: widget.viewModel.tasks,
               builder: (context, snapshot) {
@@ -116,7 +120,8 @@ class _TaskManagementSectionState extends State<TaskManagementSection> {
                           ),
                         ),
                         onEdit: () async {
-                          final latestSubjects = await widget.viewModel.subjects.first;
+                          final latestSubjects =
+                              await widget.viewModel.subjects.first;
                           if (context.mounted) {
                             await _showTaskDialog(
                               context,
@@ -151,24 +156,28 @@ class _TaskManagementSectionState extends State<TaskManagementSection> {
         fontWeight: FontWeight.w700,
       ),
       side: BorderSide(
-        color: _filter == value ? kcPrimaryDark.withValues(alpha: 0.25) : Colors.white,
+        color: _filter == value
+            ? kcPrimaryDark.withValues(alpha: 0.25)
+            : Colors.white,
       ),
     );
   }
 
   Future<void> _confirmDelete(BuildContext context, Task task) async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showModalBottomSheet<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheetContext) => AppBottomSheet(
         title: const Text('Delete task?'),
         content: Text('“${task.title}” will be permanently removed.'),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
+            onPressed: () => Navigator.pop(sheetContext, false),
             child: const Text('Keep task'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
+            onPressed: () => Navigator.pop(sheetContext, true),
             child: const Text('Delete'),
           ),
         ],
@@ -199,7 +208,8 @@ class _TaskCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final overdue = !task.isCompleted &&
         task.dueAt != null &&
-        DateUtils.dateOnly(task.dueAt!).isBefore(DateUtils.dateOnly(DateTime.now()));
+        DateUtils.dateOnly(task.dueAt!)
+            .isBefore(DateUtils.dateOnly(DateTime.now()));
     final priorityLabel = switch (task.priority) {
       2 => 'High',
       0 => 'Low',
@@ -233,7 +243,8 @@ class _TaskCard extends StatelessWidget {
                   style: TextStyle(
                     color: kcInk,
                     fontWeight: FontWeight.w700,
-                    decoration: task.isCompleted ? TextDecoration.lineThrough : null,
+                    decoration:
+                        task.isCompleted ? TextDecoration.lineThrough : null,
                   ),
                 ),
                 if ((task.description ?? '').isNotEmpty) ...[
@@ -259,7 +270,8 @@ class _TaskCard extends StatelessWidget {
                         color: overdue ? const Color(0xFFB85C73) : kcMuted,
                       ),
                     if (overdue)
-                      const _MetaPill(label: 'Overdue', color: Color(0xFFB85C73)),
+                      const _MetaPill(
+                          label: 'Overdue', color: Color(0xFFB85C73)),
                   ],
                 ),
               ],
@@ -338,14 +350,15 @@ Future<void> _showTaskDialog(
   DateTime? dueAt = task?.dueAt;
 
   try {
-    final draft = await showDialog<_TaskDraft>(
+    final draft = await showModalBottomSheet<_TaskDraft>(
       context: context,
-      builder: (dialogContext) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheetContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AppBottomSheet(
           title: Text(task == null ? 'Add a task' : 'Edit task'),
           content: Form(
             key: formKey,
-            child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -361,7 +374,8 @@ Future<void> _showTaskDialog(
                   DropdownButtonFormField<int?>(
                     initialValue: subjectId,
                     isExpanded: true,
-                    decoration: const InputDecoration(labelText: 'Subject (optional)'),
+                  decoration:
+                      const InputDecoration(labelText: 'Subject (optional)'),
                     items: [
                       const DropdownMenuItem<int?>(
                         value: null,
@@ -370,7 +384,8 @@ Future<void> _showTaskDialog(
                       for (final subject in subjects)
                         DropdownMenuItem<int?>(
                           value: subject.id,
-                          child: Text(subject.name, overflow: TextOverflow.ellipsis),
+                        child:
+                            Text(subject.name, overflow: TextOverflow.ellipsis),
                         ),
                     ],
                     onChanged: (value) => setDialogState(() => subjectId = value),
@@ -414,7 +429,9 @@ Future<void> _showTaskDialog(
                             }
                           },
                           icon: const Icon(Icons.event_outlined, size: 17),
-                          label: Text(dueAt == null ? 'Set due date' : _dateLabel(dueAt!)),
+                        label: Text(dueAt == null
+                            ? 'Set due date'
+                            : _dateLabel(dueAt!)),
                         ),
                         if (dueAt != null)
                           TextButton(
@@ -437,17 +454,16 @@ Future<void> _showTaskDialog(
                 ],
               ),
             ),
-          ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
+              onPressed: () => Navigator.pop(sheetContext),
               child: const Text('Cancel'),
             ),
             FilledButton(
               onPressed: () {
                 if (!formKey.currentState!.validate()) return;
                 Navigator.pop(
-                  dialogContext,
+                  sheetContext,
                   _TaskDraft(
                     subjectId: subjectId,
                     title: titleController.text.trim(),
