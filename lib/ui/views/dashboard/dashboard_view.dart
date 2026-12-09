@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:stacked/stacked.dart';
 
 import '../../../app/app.locator.dart';
@@ -159,17 +160,46 @@ class _DashboardShellState extends State<_DashboardShell> {
       ),
       bottomNavigationBar: isWide
           ? null
-          : NavigationBar(
-              selectedIndex: _selectedIndex,
-              onDestinationSelected: _selectDestination,
-              destinations: [
-                for (final destination in _destinations)
-                  NavigationDestination(
-                    icon: Icon(destination.icon),
-                    selectedIcon: Icon(destination.selectedIcon),
-                    label: destination.label,
+          : Container(
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.96),
+                border: const Border(
+                  top: BorderSide(color: kcBorder),
+                ),
+              ),
+              child: SafeArea(
+                top: false,
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                  child: GNav(
+                    selectedIndex: _selectedIndex,
+                    onTabChange: _selectDestination,
+                    color: kcMuted,
+                    activeColor: kcPrimaryDark,
+                    tabBackgroundColor: kcLavender,
+                    // tabBorderRadius: 16,
+                    gap: 6,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 12,
+                    ),
+                    duration: const Duration(milliseconds: 250),
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    tabs: [
+                      for (final destination in _destinations)
+                        GButton(
+                          key: ValueKey(
+                            'dashboard-destination-${destination.label}',
+                          ),
+                          icon: destination.icon,
+                          text: destination.label,
+                          semanticLabel: destination.label,
+                        ),
+                    ],
                   ),
-              ],
+                ),
+              ),
             ),
     );
   }

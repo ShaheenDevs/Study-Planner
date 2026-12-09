@@ -1,6 +1,7 @@
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:study_planner/app/app.locator.dart';
 import 'package:study_planner/data/local/database/local_database.dart';
 import 'package:study_planner/data/repositories/subject_repository.dart';
@@ -76,19 +77,24 @@ void main() {
     await tester.pumpWidget(const StudyPlannerApp());
     await tester.pump();
 
-    await tester.tap(find.text('Schedule'));
+    expect(find.byType(GNav), findsOneWidget);
+    await tester.tap(
+      find.byKey(const ValueKey('dashboard-destination-Schedule')),
+    );
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Your schedule'), findsOneWidget);
     expect(find.text('Weekly timetable'), findsOneWidget);
     expect(find.text('Tasks & assignments'), findsNothing);
 
-    await tester.tap(find.text('Tasks'));
+    await tester.tap(find.byKey(const ValueKey('dashboard-destination-Tasks')));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Tasks & deadlines'), findsOneWidget);
     expect(find.text('Tasks & assignments'), findsOneWidget);
     expect(find.text('Weekly timetable'), findsNothing);
 
-    await tester.tap(find.text('Library'));
+    await tester.tap(
+      find.byKey(const ValueKey('dashboard-destination-Library')),
+    );
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Your study library'), findsOneWidget);
     expect(find.text('Notes'), findsOneWidget);
@@ -110,7 +116,7 @@ void main() {
     await tester.pump();
 
     expect(find.byType(NavigationRail), findsOneWidget);
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(GNav), findsNothing);
     await tester.tap(find.text('Tasks'));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Tasks & deadlines'), findsOneWidget);
@@ -123,7 +129,9 @@ void main() {
     await tester.pumpWidget(const StudyPlannerApp());
     await tester.pump();
 
-    await tester.tap(find.text('Library'));
+    await tester.tap(
+      find.byKey(const ValueKey('dashboard-destination-Library')),
+    );
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('Add subject'));
     await tester.pump();

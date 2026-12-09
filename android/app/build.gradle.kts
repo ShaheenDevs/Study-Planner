@@ -45,11 +45,7 @@ android {
 
     buildTypes {
         release {
-            // CI can build an unsigned release APK. Local production signing is enabled
-            // only when the ignored android/key.properties file is present.
-            if (signingPropertiesFile.exists()) {
-                signingConfig = signingConfigs.getByName("release")
-            }
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             isShrinkResources = false
         }
