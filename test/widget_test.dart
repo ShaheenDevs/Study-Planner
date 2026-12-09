@@ -56,32 +56,65 @@ void main() {
     await locator.reset();
   });
 
-  testWidgets('Study Planner launches with its design foundation and subjects',
-      (tester) async {
+  testWidgets('Study Planner launches on its overview page', (tester) async {
     await tester.pumpWidget(const StudyPlannerApp());
     await tester.pump();
 
     expect(find.text('Study Planner'), findsOneWidget);
     expect(find.text('Your study space'), findsOneWidget);
     expect(find.text('A little progress\nevery day adds up.'), findsOneWidget);
-    expect(find.text('My subjects'), findsOneWidget);
-    expect(find.text('Add subject'), findsOneWidget);
-    expect(find.text('Weekly timetable'), findsOneWidget);
-    expect(find.text('Add session'), findsOneWidget);
-    expect(find.text('Study sessions'), findsOneWidget);
-    expect(find.text('Plan session'), findsOneWidget);
-    expect(find.text('Tasks & assignments'), findsOneWidget);
-    expect(find.text('Add task'), findsOneWidget);
-    expect(find.text('Exams & countdowns'), findsOneWidget);
-    expect(find.text('Add exam'), findsOneWidget);
-    expect(find.text('Study calendar'), findsOneWidget);
-    expect(find.text('Notes'), findsOneWidget);
-    expect(find.text('Add note'), findsOneWidget);
-    expect(find.text('Reminders'), findsOneWidget);
-    expect(find.text('Add reminder'), findsOneWidget);
     expect(find.text('Study progress'), findsOneWidget);
+    expect(find.text('Weekly timetable'), findsNothing);
+    expect(find.text('Tasks & assignments'), findsNothing);
 
     // Dispose the dashboard's repeating illustration animation before teardown.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 1));
+  });
+
+  testWidgets('bottom navigation opens separate study pages', (tester) async {
+    await tester.pumpWidget(const StudyPlannerApp());
+    await tester.pump();
+
+    await tester.tap(find.text('Schedule'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Your schedule'), findsOneWidget);
+    expect(find.text('Weekly timetable'), findsOneWidget);
+    expect(find.text('Tasks & assignments'), findsNothing);
+
+    await tester.tap(find.text('Tasks'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Tasks & deadlines'), findsOneWidget);
+    expect(find.text('Tasks & assignments'), findsOneWidget);
+    expect(find.text('Weekly timetable'), findsNothing);
+
+    await tester.tap(find.text('Library'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Your study library'), findsOneWidget);
+    expect(find.text('Notes'), findsOneWidget);
+    expect(find.text('Tasks & assignments'), findsNothing);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(milliseconds: 1));
+  });
+
+  testWidgets('wide layouts use a navigation rail', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1280, 900);
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    await tester.pumpWidget(const StudyPlannerApp());
+    await tester.pump();
+
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+    await tester.tap(find.text('Tasks'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Tasks & deadlines'), findsOneWidget);
+
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 1));
   });
@@ -90,6 +123,8 @@ void main() {
     await tester.pumpWidget(const StudyPlannerApp());
     await tester.pump();
 
+    await tester.tap(find.text('Library'));
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('Add subject'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));

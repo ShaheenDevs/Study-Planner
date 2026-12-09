@@ -35,99 +35,7 @@ class DashboardView extends StackedView<DashboardViewModel> {
     DashboardViewModel viewModel,
     Widget? child,
   ) {
-    return Scaffold(
-      body: Stack(
-        children: [
-          const _PastelBackdrop(),
-          SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final horizontalPadding = constraints.maxWidth >= 900
-                    ? 36.0
-                    : constraints.maxWidth >= 600
-                        ? 28.0
-                        : 18.0;
-                return SingleChildScrollView(
-                  padding: EdgeInsets.fromLTRB(
-                      horizontalPadding, 18, horizontalPadding, 32),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 980),
-                      child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const _DashboardHeader(),
-                  const SizedBox(height: 30),
-                  Text(
-                    'Study Planner',
-                    style: Theme.of(context).textTheme.headlineLarge,
-                  ),
-                  const SizedBox(height: 7),
-                  Text(
-                    viewModel.greeting,
-                            style:
-                                Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: kcMuted,
-                        ),
-                  ),
-                  const SizedBox(height: 24),
-                  const _WelcomeCard(),
-                  const SizedBox(height: 22),
-                  Text(
-                    'Your study space',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: 12),
-                  const GlassSurface(
-                    child: Row(
-                      children: [
-                        Icon(Icons.auto_awesome_rounded,
-                            color: kcPrimaryDark, size: 22),
-                        SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            'Your subjects, timetable, tasks and progress will come together here.',
-                            style: TextStyle(
-                              color: kcInk,
-                              height: 1.45,
-                              fontSize: 14,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 22),
-                  _SubjectsSection(viewModel: viewModel),
-                  const SizedBox(height: 22),
-                  TimetableSection(viewModel: viewModel),
-                  const SizedBox(height: 22),
-                  StudySessionsSection(viewModel: viewModel),
-                  const SizedBox(height: 22),
-                  TaskManagementSection(viewModel: viewModel),
-                  const SizedBox(height: 22),
-                  ExamManagementSection(viewModel: viewModel),
-                  const SizedBox(height: 22),
-                  StudyCalendarSection(viewModel: viewModel),
-                  const SizedBox(height: 22),
-                  NotesManagementSection(viewModel: viewModel),
-                  const SizedBox(height: 22),
-                  ReminderManagementSection(viewModel: viewModel),
-                  const SizedBox(height: 22),
-                  StudyProgressSection(viewModel: viewModel),
-                  const SizedBox(height: 18),
-                  const _FoundationNote(),
-                ],
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-    );
+    return _DashboardShell(viewModel: viewModel);
   }
 
   @override
@@ -143,6 +51,260 @@ class DashboardView extends StackedView<DashboardViewModel> {
         locator<LocalNotificationService>(),
         locator<StudyProgressRepository>(),
       );
+}
+
+class _DashboardShell extends StatefulWidget {
+  const _DashboardShell({required this.viewModel});
+
+  final DashboardViewModel viewModel;
+
+  @override
+  State<_DashboardShell> createState() => _DashboardShellState();
+}
+
+class _DashboardShellState extends State<_DashboardShell> {
+  static const _destinations = [
+    _DashboardDestination(
+      label: 'Home',
+      icon: Icons.home_outlined,
+      selectedIcon: Icons.home_rounded,
+    ),
+    _DashboardDestination(
+      label: 'Schedule',
+      icon: Icons.calendar_month_outlined,
+      selectedIcon: Icons.calendar_month_rounded,
+    ),
+    _DashboardDestination(
+      label: 'Tasks',
+      icon: Icons.task_alt_outlined,
+      selectedIcon: Icons.task_alt_rounded,
+    ),
+    _DashboardDestination(
+      label: 'Library',
+      icon: Icons.auto_stories_outlined,
+      selectedIcon: Icons.auto_stories_rounded,
+    ),
+  ];
+
+  int _selectedIndex = 0;
+
+  void _selectDestination(int index) {
+    setState(() => _selectedIndex = index);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isWide = MediaQuery.sizeOf(context).width >= 900;
+
+    return Scaffold(
+      body: Stack(
+        children: [
+          const _PastelBackdrop(),
+          SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final horizontalPadding = constraints.maxWidth >= 900
+                    ? 36.0
+                    : constraints.maxWidth >= 600
+                        ? 28.0
+                        : 18.0;
+                return Column(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        horizontalPadding,
+                        18,
+                        horizontalPadding,
+                        12,
+                      ),
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 980),
+                          child: const _DashboardHeader(),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: isWide
+                          ? Row(
+                              children: [
+                                NavigationRail(
+                                  selectedIndex: _selectedIndex,
+                                  onDestinationSelected: _selectDestination,
+                                  labelType: NavigationRailLabelType.all,
+                                  backgroundColor: Colors.transparent,
+                                  destinations: [
+                                    for (final destination in _destinations)
+                                      NavigationRailDestination(
+                                        icon: Icon(destination.icon),
+                                        selectedIcon:
+                                            Icon(destination.selectedIcon),
+                                        label: Text(destination.label),
+                                      ),
+                                  ],
+                                ),
+                                Expanded(
+                                  child: _buildPages(horizontalPadding),
+                                ),
+                              ],
+                            )
+                          : _buildPages(horizontalPadding),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+      bottomNavigationBar: isWide
+          ? null
+          : NavigationBar(
+              selectedIndex: _selectedIndex,
+              onDestinationSelected: _selectDestination,
+              destinations: [
+                for (final destination in _destinations)
+                  NavigationDestination(
+                    icon: Icon(destination.icon),
+                    selectedIcon: Icon(destination.selectedIcon),
+                    label: destination.label,
+                  ),
+              ],
+            ),
+    );
+  }
+
+  Widget _buildPages(double horizontalPadding) {
+    final viewModel = widget.viewModel;
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 980),
+        child: IndexedStack(
+          index: _selectedIndex,
+          children: [
+            _DashboardPage(
+              padding: horizontalPadding,
+              children: [
+                Text(
+                  'Study Planner',
+                  style: Theme.of(context).textTheme.headlineLarge,
+                ),
+                const SizedBox(height: 7),
+                Text(
+                  viewModel.greeting,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyLarge
+                      ?.copyWith(color: kcMuted),
+                ),
+                const SizedBox(height: 24),
+                const _WelcomeCard(),
+                const SizedBox(height: 22),
+                Text(
+                  'Your study space',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 12),
+                const GlassSurface(
+                  child: Row(
+                    children: [
+                      Icon(Icons.auto_awesome_rounded,
+                          color: kcPrimaryDark, size: 22),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          'Your subjects, timetable, tasks and progress come together here.',
+                          style: TextStyle(
+                            color: kcInk,
+                            height: 1.45,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 22),
+                StudyProgressSection(viewModel: viewModel),
+                const SizedBox(height: 18),
+                const _FoundationNote(),
+              ],
+            ),
+            _DashboardPage(
+              padding: horizontalPadding,
+              title: 'Your schedule',
+              children: [
+                TimetableSection(viewModel: viewModel),
+                const SizedBox(height: 22),
+                StudySessionsSection(viewModel: viewModel),
+                const SizedBox(height: 22),
+                StudyCalendarSection(viewModel: viewModel),
+              ],
+            ),
+            _DashboardPage(
+              padding: horizontalPadding,
+              title: 'Tasks & deadlines',
+              children: [
+                TaskManagementSection(viewModel: viewModel),
+                const SizedBox(height: 22),
+                ExamManagementSection(viewModel: viewModel),
+                const SizedBox(height: 22),
+                ReminderManagementSection(viewModel: viewModel),
+              ],
+            ),
+            _DashboardPage(
+              padding: horizontalPadding,
+              title: 'Your study library',
+              children: [
+                _SubjectsSection(viewModel: viewModel),
+                const SizedBox(height: 22),
+                NotesManagementSection(viewModel: viewModel),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DashboardPage extends StatelessWidget {
+  const _DashboardPage({
+    required this.padding,
+    required this.children,
+    this.title,
+  });
+
+  final double padding;
+  final List<Widget> children;
+  final String? title;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: EdgeInsets.fromLTRB(padding, 12, padding, 28),
+      children: [
+        if (title != null) ...[
+          Text(title!, style: Theme.of(context).textTheme.headlineMedium),
+          const SizedBox(height: 22),
+        ],
+        ...children,
+      ],
+    );
+  }
+}
+
+class _DashboardDestination {
+  const _DashboardDestination({
+    required this.label,
+    required this.icon,
+    required this.selectedIcon,
+  });
+
+  final String label;
+  final IconData icon;
+  final IconData selectedIcon;
 }
 
 class _PastelBackdrop extends StatelessWidget {
@@ -231,7 +393,7 @@ class _DashboardHeader extends StatelessWidget {
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.5,
-            )),
+                )),
           ),
           Semantics(
             container: true,
